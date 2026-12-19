@@ -36,24 +36,24 @@ You can also try a different threshold by adding it at the end, for example `swi
 
 ## Step 3: Read the results
 
-Here are Food Friend's results on the 250 photos with the app's threshold of 0.3:
+Here are Food Friend's final results on the 250 photos with the app's threshold of 0.3:
 
 | Result | Photos | Share |
 | --- | --- | --- |
-| Named the food correctly | 206 | 82% |
+| Named the food correctly | 211 | 84% |
 | Named the wrong food | 7 | 3% |
-| Said "not sure" | 37 | 15% |
+| Said "not sure" | 32 | 13% |
 
-And for 26 of the 37 "not sure" photos, the right food was one of the guesses the app offers, so a child could still tap it.
+And for 23 of the 32 "not sure" photos, the right food was one of the guesses the app offers, so a child could still tap it.
 
 **Foods it found every time (5 of 5):** banana, orange, avocado, carrot, bell pepper, strawberries, bread, pizza and many more.
-**Foods it struggled with:** yogurt (0 of 5), egg (1 of 5, mostly peeled or halved eggs), mango, mushroom and oatmeal (2 of 5 each).
+**Foods it struggled with:** egg (1 of 5, mostly peeled or halved eggs), mango, mushroom and oatmeal (2 of 5 each). Yogurt scored 0 of 5 in the first run, which led to the change in Step 5.
 
 The 7 wrong answers included a mango called a potato, a raspberry called a strawberry, and a peach called an apple, mostly look-alikes or photos with another food in view.
 
 ## Step 4: Choose the threshold
 
-Changing the threshold trades one kind of mistake for another:
+Changing the threshold trades one kind of mistake for another. (These three runs were made before yogurt was swapped for cookie, so the numbers are a little lower than the final ones above.)
 
 | Threshold | Correct | Wrong | Not sure |
 | --- | --- | --- | --- |
@@ -67,7 +67,7 @@ At 0.2 the app gets 8 more right but 3 more wrong. For young children a wrong an
 
 Testing is only useful if you act on it:
 
-- **Yogurt** scored at most 0.09 in Vision for any yogurt photo, so no threshold could fix it. The model simply doesn't recognize it well. Yogurt was **replaced with cookie**, which Vision knows well.
+- **Yogurt** scored at most 0.09 in Vision for any yogurt photo, so no threshold could fix it. The model simply doesn't recognize it well. Yogurt was **replaced with cookie**, which Vision recognized in 5 of 5 photos. That swap alone raised the overall score from 82% to 84%; it's a better food list, not a smarter model.
 - **Lemons, watermelons and bagels** were being mixed up because of broad labels like "citrus fruit". That was fixed earlier (chapter 5) and raised accuracy a lot.
 - **Egg** works for whole eggs and eggs in cups but not halved eggs. It stays in the app; the "not sure" screen handles the rest.
 

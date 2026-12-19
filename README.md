@@ -1,23 +1,34 @@
-# food-classification
+# Food Friend
 
-A simple, accessible iPhone app (Swift, SwiftUI, Core ML) that uses the camera to recognize a food item (for example, a tomato) and then shows:
+A simple, accessible iPhone app for children with special needs. Point the camera at a food, tap one big button, and Food Friend says what it is, shares a fun fact, and shows its calories, carbs, protein and fat as easy pictures. Everything is read aloud.
 
-- **A short, kid-friendly explanation** of what the food is
-- **Basic nutrition info**: calories and macronutrients (carbohydrates, protein, fat)
-
-## Who it's for
-
-The app is designed for children with special needs, so the experience stays simple and accessible:
-
-- Large, clear buttons and text with high contrast
-- Plain, friendly language
-- Minimal steps: point the camera, see the answer
-- Screen-reader friendly and usable without fine motor precision
+Built with Swift and SwiftUI. Recognition uses Apple's on-device Vision image classifier, so **photos never leave the phone**, and the app works offline.
 
 ## Beginner course
 
-Every development step is documented in `docs/` as step-by-step chapters for people with no computing background who want to learn to build an iPhone app.
+Every step of building this app, including the planning and setup and not just the code, is written up as a course for people with no computing background: **[start here](docs/README.md)**.
 
-## Status
+## Run it
 
-Planning stage. Implementation details will be added once the build plan is finalized.
+1. Install Xcode on a Mac ([chapter 1](docs/01-setting-up-your-mac.md)).
+2. Open `FoodFriend.xcodeproj`, pick your Personal Team under Signing & Capabilities, choose your iPhone, and press Run ([chapter 2](docs/02-your-first-iphone-app.md)). A free Apple Account is enough; no paid developer account is needed.
+
+## Foods it knows (50)
+
+Apple, banana, orange, grapes, strawberries, blueberries, raspberries, watermelon, pineapple, mango, pear, peach, cherries, lemon, kiwi, avocado, coconut, cantaloupe, plum, tomato, carrot, broccoli, cucumber, corn, potato, lettuce, bell pepper, onion, mushroom, cauliflower, peas, pumpkin, celery, green beans, zucchini, bread, bagel, pancake, waffle, rice, pasta, cereal, oatmeal, egg, cheese, yogurt, popcorn, pretzel, peanuts, pizza.
+
+## Project layout
+
+| Path | What it is |
+| --- | --- |
+| `FoodFriend/` | The app's Swift code, screens and `foods.json` |
+| `data/` | Food text (`food_content.json`) and USDA nutrition (`nutrition.json`) |
+| `tools/build_foods.py` | Combines the data files into `FoodFriend/foods.json` |
+| `tools/evaluate.swift` | Measures recognition accuracy on a folder of test photos |
+| `docs/` | The beginner course |
+
+## Data sources and credits
+
+- Nutrition: [USDA FoodData Central](https://fdc.nal.usda.gov/), SR Legacy dataset (public domain, CC0). Each food lists its FDC ID.
+- Image recognition: Apple Vision framework, built into iOS.
+- Explanations and fun facts: written for this project.

@@ -15,15 +15,15 @@ You do **not** need any coding experience. Every new word is explained the first
 
 | # | Chapter | You will |
 | --- | --- | --- |
+| 0 | [How this app was planned](00-how-this-app-was-planned.md) | See how an idea becomes a plan |
 | 1 | [Setting up your Mac](01-setting-up-your-mac.md) | Install Xcode and get the project |
 | 2 | [Your first iPhone app](02-your-first-iphone-app.md) | Run an app in the Simulator and on your own iPhone |
 | 3 | [Using the camera](03-using-the-camera.md) | Show the live camera and take a photo |
-| 4 | Building friendly, accessible screens | *Coming soon* |
-| 5 | Teaching the app to see | *Coming soon* |
-| 6 | Adding food facts | *Coming soon* |
-| 7 | Training your own model in Create ML | *Coming soon* |
-| 8 | Testing your app | *Coming soon* |
-| 9 | Sharing your app with TestFlight and the App Store | *Coming soon* |
+| 4 | [Building friendly, accessible screens](04-friendly-accessible-screens.md) | Build the result card, voice and VoiceOver support |
+| 5 | [Teaching the app to see](05-teaching-the-app-to-see.md) | Use Apple's built-in image classifier to name foods |
+| 6 | [Adding food facts](06-adding-food-facts.md) | Add explanations and USDA nutrition, and add your own food |
+| 7 | Testing your app | *Coming soon* |
+| 8 | Keeping the app on your iPhone, and how app stores work | *Coming soon* |
 
 ## If you get stuck
 

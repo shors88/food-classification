@@ -1,0 +1,53 @@
+# Food Friend: project summary
+
+**Shaurya** · Intro project for Dr. Chamith Rajapakse's lab, University of Pennsylvania · December 2026
+Code and full beginner course: [github.com/shors88/food-classification](https://github.com/shors88/food-classification)
+
+## Goal
+
+Help children, including children with special needs, learn about the foods around them. A child points an iPhone at a food and taps one big button. Food Friend names the food, explains it in one or two simple sentences, shares a fun fact, and shows calories, carbs, protein and fat as colorful picture tiles. Everything is read aloud.
+
+## How it works
+
+1. **Camera.** The app takes one photo (AVFoundation). There is no live guessing, so the screen stays calm.
+2. **Recognition.** Apple's built-in Vision image classifier scores the photo against 1,303 everyday labels, **on the phone**. No photo is uploaded, no account is needed, and it works offline.
+3. **Matching.** The app maps Vision's labels to 50 foods (fruits, vegetables, breads and grains, and a few snacks). Broad labels such as "citrus fruit" or "melon" count for a little less, so "lemon" beats "orange" when both appear.
+4. **Deciding.** If the best match scores at least 0.3, the app shows that food. Otherwise it says "I'm not sure" and offers up to three picture guesses plus "Try again". It never shows a confident wrong answer when it isn't sure.
+5. **Facts.** Explanations and fun facts were written for this project. Nutrition per serving comes from USDA FoodData Central (public domain), and every food records its USDA ID so anyone can check it.
+
+## Designed for accessibility
+
+Large buttons (at least 76 pt), one choice per screen, rounded high-contrast text, and colors checked against the WCAG 4.5:1 contrast standard. The app supports VoiceOver (results are announced instead of spoken twice) and the largest Dynamic Type text sizes (layouts stack and scroll instead of cutting text off), and it stays in light mode for readability. A hidden grown-up settings panel (press and hold the title for 2 seconds) turns the voice and the nutrition tiles on or off.
+
+## Results
+
+Tested on **250 photos** (5 per food, collected from openly licensed sources online):
+
+| Outcome | Photos | Share |
+| --- | --- | --- |
+| Correct food | 211 | **84%** |
+| "Not sure" (asks to try again) | 32 | 13% |
+| Wrong food | 7 | **3%** |
+
+In 23 of the 32 "not sure" cases, the right food was one of the picture guesses. Two data-driven changes raised accuracy: lowering the weight of broad labels (49 to 56 correct on a 60-photo subset) and replacing yogurt, which Vision recognized in 0 of 5 photos, with cookie (5 of 5). The 0.3 threshold was chosen over 0.2 because, for young children, "let's try again" is better than a wrong answer.
+
+## Limits
+
+- Only 50 foods, one food per photo. Mixed plates and packaged foods aren't supported.
+- Weakest foods: egg (1 of 5, mostly halved eggs), mango, mushroom and oatmeal (2 of 5 each).
+- Nutrition is for a typical serving, not the actual portion in the photo.
+- Tested by the developer and in the simulator, not yet with children or teachers.
+- It installs only on the developer's own iPhone (free Apple signing, renewed every 7 days). Wider sharing needs a paid Apple Developer account.
+
+## What I'd do next
+
+1. **Test with real users.** Short sessions with children, parents and special-education teachers to see which words, colors and steps work best.
+2. **Train a custom model.** Use Create ML on our own labeled photos to fix weak foods and add more, such as yogurt, sandwiches and common lunch items.
+3. **More languages.** Spanish first, for both the text and the voice.
+4. **Parent and teacher mode.** Keep a simple log of the foods a child explored, with optional learning goals.
+5. **Picture-symbol support.** Add AAC-style symbols for children who communicate with picture boards.
+6. **Share it more widely.** With a lab Apple Developer account, distribute it through TestFlight to families and classrooms.
+
+## Documentation
+
+Every step, from planning and Mac setup to design, privacy permissions, data licenses, Git, signing and testing, is written up as a nine-chapter course for students with no computing background ([docs/README.md](README.md)).

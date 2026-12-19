@@ -25,6 +25,10 @@ You do **not** need any coding experience. Every new word is explained the first
 | 7 | [Testing your app](07-testing-your-app.md) | Measure accuracy on 250 photos and act on the results |
 | 8 | [Keeping the app on your iPhone, and how app stores work](08-keeping-the-app-on-your-iphone.md) | Learn about signing, TestFlight and the App Store |
 
+## Presenting your project
+
+When the app was finished, we wrote a **[one-page project summary](PROJECT-SUMMARY.md)** for Dr. Rajapakse. Researchers write a summary like this so someone busy can understand a project in two minutes: the goal, how it works, the measured results, the limits, and what comes next. It's a good habit for any project you build. Write it last, using the real numbers from your testing (chapter 7), and be honest about what doesn't work yet. A list of known limits shows you tested carefully, not that the project failed.
+
 ## If you get stuck
 
 Each chapter ends with a **Common problems** section. The finished code for every chapter is also saved in the project's history, so you can always jump to a working version (chapter 1 shows you how).

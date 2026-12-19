@@ -8,6 +8,8 @@ Built with Swift and SwiftUI. Recognition uses Apple's on-device Vision image cl
 
 Every step of building this app, including the planning and setup and not just the code, is written up as a course for people with no computing background: **[start here](docs/README.md)**.
 
+**Project summary:** a one-page overview of the goal, the design, the accuracy results (84% correct, 3% wrong on 250 test photos) and the limits is in [docs/PROJECT-SUMMARY.md](docs/PROJECT-SUMMARY.md).
+
 ## Run it
 
 1. Install Xcode on a Mac ([chapter 1](docs/01-setting-up-your-mac.md)).
@@ -16,6 +18,19 @@ Every step of building this app, including the planning and setup and not just t
 ## Foods it knows (50)
 
 Apple, banana, orange, grapes, strawberries, blueberries, raspberries, watermelon, pineapple, mango, pear, peach, cherries, lemon, kiwi, avocado, coconut, cantaloupe, plum, tomato, carrot, broccoli, cucumber, corn, potato, lettuce, bell pepper, onion, mushroom, cauliflower, peas, pumpkin, celery, green beans, zucchini, bread, bagel, pancake, waffle, rice, pasta, cereal, oatmeal, egg, cheese, cookie, popcorn, pretzel, peanuts, pizza.
+
+## Settings for grown-ups
+
+Press and hold the "Food Friend" title on the start screen for 2 seconds to open Settings. There you can turn off reading results out loud, and hide the nutrition tiles.
+
+## What I'd do next
+
+- Test with children, parents and special-education teachers.
+- Train a custom model with Create ML to improve weak foods (egg, mango, mushroom, oatmeal) and add more, such as yogurt and sandwiches.
+- Add Spanish and other languages, for both the text and the voice.
+- Add a parent and teacher mode that logs the foods a child explored.
+- Add picture symbols (AAC-style) for children who use picture boards.
+- With a lab Apple Developer account, share it with families and classrooms through TestFlight.
 
 ## Project layout
 

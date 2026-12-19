@@ -1,0 +1,30 @@
+# Build Food Friend: an iPhone app course for complete beginners
+
+This course walks you, step by step, through building **Food Friend**, a real iPhone app that uses the camera to recognize a food and explains it in kid-friendly words with basic nutrition facts.
+
+You do **not** need any coding experience. Every new word is explained the first time it appears, and there is a [glossary](glossary.md) you can come back to at any time.
+
+## What you need
+
+- A **Mac** (Apple's app-building tool, Xcode, only runs on Macs). Any Mac with Apple silicon (M1 or newer) works well.
+- About **40 GB of free space** on the Mac for Xcode.
+- An **Apple Account** (the one you use for the App Store or iCloud). It's free.
+- An **iPhone** and its charging cable are nice to have, but not required. Xcode includes a pretend iPhone (the *Simulator*) that runs on your Mac.
+
+## Chapters
+
+| # | Chapter | You will |
+| --- | --- | --- |
+| 1 | [Setting up your Mac](01-setting-up-your-mac.md) | Install Xcode and get the project |
+| 2 | [Your first iPhone app](02-your-first-iphone-app.md) | Run an app in the Simulator and on your own iPhone |
+| 3 | [Using the camera](03-using-the-camera.md) | Show the live camera and take a photo |
+| 4 | Building friendly, accessible screens | *Coming soon* |
+| 5 | Teaching the app to see | *Coming soon* |
+| 6 | Adding food facts | *Coming soon* |
+| 7 | Training your own model in Create ML | *Coming soon* |
+| 8 | Testing your app | *Coming soon* |
+| 9 | Sharing your app with TestFlight and the App Store | *Coming soon* |
+
+## If you get stuck
+
+Each chapter ends with a **Common problems** section. The finished code for every chapter is also saved in the project's history, so you can always jump to a working version (chapter 1 shows you how).

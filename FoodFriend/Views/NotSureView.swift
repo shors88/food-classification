@@ -11,22 +11,33 @@ struct NotSureView: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 24) {
-                Image(uiImage: photo)
-                    .resizable()
-                    .scaledToFill()
-                    .frame(width: 200, height: 200)
-                    .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
-                    .accessibilityHidden(true)
+            VStack(spacing: 22) {
+                ZStack(alignment: .topTrailing) {
+                    Image(uiImage: photo)
+                        .resizable()
+                        .scaledToFill()
+                        .frame(width: 200, height: 200)
+                        .clipShape(Circle())
+                        .overlay(Circle().strokeBorder(.white, lineWidth: 6))
+                        .shadow(color: .black.opacity(0.12), radius: 12, y: 6)
+                    Text("🤔")
+                        .font(.system(size: 60))
+                        .offset(x: 16, y: -10)
+                }
+                .accessibilityHidden(true)
+                .padding(.top, 16)
 
                 Text("Hmm, I'm not sure!")
-                    .font(.largeTitle.bold())
+                    .font(.system(size: 38, weight: .heavy, design: .rounded))
+                    .foregroundStyle(Theme.ink)
+                    .multilineTextAlignment(.center)
                     .accessibilityAddTraits(.isHeader)
 
                 Text(guesses.isEmpty
-                     ? "Try moving closer, or turning the food so I can see it better."
+                     ? "Try moving closer, or turn the food so I can see it better."
                      : "Is it one of these? Tap it, or try again.")
-                    .font(.title2)
+                    .font(Theme.font(.title2, weight: .semibold))
+                    .foregroundStyle(Theme.inkSoft)
                     .multilineTextAlignment(.center)
 
                 ForEach(guesses) { food in
@@ -34,20 +45,28 @@ struct NotSureView: View {
                         onPick(food)
                     } label: {
                         HStack(spacing: 16) {
-                            Text(food.emoji).font(.system(size: 44)).accessibilityHidden(true)
+                            Text(food.emoji)
+                                .font(.system(size: 40))
+                                .frame(width: 60, height: 60)
+                                .background(.white, in: Circle())
+                                .accessibilityHidden(true)
                             Text(food.name)
+                            Spacer(minLength: 0)
                         }
+                        .padding(.leading, -8)
                     }
-                    .buttonStyle(BigButtonStyle(color: .blue))
+                    .buttonStyle(BigButtonStyle(color: food.category.color))
                     .accessibilityHint("Shows facts about \(food.name.lowercased())")
                 }
 
-                Button("Try again", action: onTryAgain)
-                    .buttonStyle(BigButtonStyle())
+                Button(action: onTryAgain) {
+                    Label("Try again", systemImage: "camera.fill")
+                }
+                .buttonStyle(BigButtonStyle(color: Theme.orange))
             }
             .padding(24)
         }
-        .background(Theme.background.ignoresSafeArea())
+        .background(Color(red: 1.0, green: 0.93, blue: 0.80).ignoresSafeArea())
         .onAppear {
             guard voiceOn, !UIAccessibility.isVoiceOverRunning else { return }
             Speaker.shared.speak(guesses.isEmpty

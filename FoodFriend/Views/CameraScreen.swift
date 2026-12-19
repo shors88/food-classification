@@ -17,7 +17,7 @@ struct CameraScreen: View {
                 ProgressView("Getting the camera ready…")
                     .tint(.white)
                     .foregroundStyle(.white)
-                    .font(.title3)
+                    .font(Theme.font(.title3, weight: .semibold))
 
             case .running:
                 CameraPreview(session: camera.session)
@@ -68,12 +68,17 @@ struct CameraScreen: View {
                 isCapturing = false
             }
         } label: {
-            Text("What is it?")
-                .font(.title2.bold())
-                .foregroundStyle(.white)
-                .frame(width: 160, height: 160)
-                .background(Circle().fill(Theme.primary))
-                .overlay(Circle().stroke(.white, lineWidth: 6))
+            VStack(spacing: 6) {
+                Image(systemName: "sparkle.magnifyingglass")
+                    .font(.system(size: 40, weight: .bold))
+                Text("What is it?")
+                    .font(Theme.font(.title3, weight: .heavy))
+            }
+            .foregroundStyle(.white)
+            .frame(width: 170, height: 170)
+            .background(Circle().fill(Theme.orange))
+            .overlay(Circle().strokeBorder(.white, lineWidth: 8))
+            .shadow(color: .black.opacity(0.35), radius: 12, y: 6)
         }
         .disabled(isCapturing)
         .sensoryFeedback(.impact, trigger: isCapturing) { _, new in new }
@@ -86,15 +91,16 @@ struct CameraScreen: View {
 private struct AimingFrame: View {
     var body: some View {
         VStack(spacing: 16) {
-            Text("Put the food here")
-                .font(.title2.bold())
+            Label("Put the food here", systemImage: "hand.point.down.fill")
+                .font(Theme.font(.title2, weight: .heavy))
                 .foregroundStyle(.white)
-                .padding(.horizontal, 20)
-                .padding(.vertical, 10)
-                .background(.black.opacity(0.5), in: Capsule())
-            RoundedRectangle(cornerRadius: 40, style: .continuous)
-                .stroke(.white, style: StrokeStyle(lineWidth: 6, dash: [24, 16]))
-                .frame(width: 280, height: 280)
+                .padding(.horizontal, 22)
+                .padding(.vertical, 12)
+                .background(Theme.ink.opacity(0.85), in: Capsule())
+            RoundedRectangle(cornerRadius: 44, style: .continuous)
+                .stroke(.white, style: StrokeStyle(lineWidth: 7, lineCap: .round, dash: [28, 18]))
+                .frame(width: 290, height: 290)
+                .shadow(color: .black.opacity(0.4), radius: 6)
         }
         .padding(.bottom, 160)
         .accessibilityHidden(true)
@@ -115,18 +121,19 @@ private struct MessageView: View {
                 .font(.system(size: 96))
                 .accessibilityHidden(true)
             Text(title)
-                .font(.title.bold())
+                .font(.system(size: 32, weight: .heavy, design: .rounded))
+                .foregroundStyle(Theme.ink)
                 .multilineTextAlignment(.center)
             Text(message)
-                .font(.title3)
+                .font(Theme.font(.title3, weight: .semibold))
+                .foregroundStyle(Theme.inkSoft)
                 .multilineTextAlignment(.center)
-                .foregroundStyle(.secondary)
             Button(buttonTitle, action: action)
-                .buttonStyle(BigButtonStyle())
+                .buttonStyle(BigButtonStyle(color: Theme.orange))
         }
         .padding(32)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Theme.background.ignoresSafeArea())
+        .background(Theme.skyGradient.ignoresSafeArea())
     }
 }
 

@@ -33,6 +33,7 @@ struct GrownUpSettingsView: View {
                 }
             }
             .navigationTitle("Grown-up settings")
+            .tint(Theme.teal)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") { dismiss() }

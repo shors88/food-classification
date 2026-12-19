@@ -5,22 +5,27 @@ struct ThinkingView: View {
     var image: UIImage
 
     var body: some View {
-        VStack(spacing: 32) {
-            Image(uiImage: image)
-                .resizable()
-                .scaledToFill()
-                .frame(width: 240, height: 240)
-                .clipShape(RoundedRectangle(cornerRadius: 32, style: .continuous))
-                .accessibilityHidden(true)
-            ProgressView()
-                .controlSize(.large)
-            Text("Let me look…")
-                .font(.largeTitle.bold())
+        ZStack {
+            Theme.skyGradient.ignoresSafeArea()
+            VStack(spacing: 28) {
+                Image(uiImage: image)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: 240, height: 240)
+                    .clipShape(Circle())
+                    .overlay(Circle().strokeBorder(.white, lineWidth: 8))
+                    .shadow(color: .black.opacity(0.15), radius: 16, y: 8)
+                    .accessibilityHidden(true)
+                ProgressView()
+                    .controlSize(.large)
+                    .tint(Theme.teal)
+                Text("Let me look…")
+                    .font(.system(size: 40, weight: .heavy, design: .rounded))
+                    .foregroundStyle(Theme.ink)
+            }
+            .padding(32)
+            .accessibilityElement(children: .combine)
         }
-        .padding(32)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Theme.background.ignoresSafeArea())
-        .accessibilityElement(children: .combine)
     }
 }
 

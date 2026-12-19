@@ -6,6 +6,8 @@ struct FoodFriendApp: App {
     var body: some Scene {
         WindowGroup {
             RootView()
+                // The app uses its own bright colors, so it always draws in light mode.
+                .preferredColorScheme(.light)
         }
     }
 }

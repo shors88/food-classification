@@ -1,6 +1,7 @@
 import SwiftUI
 
 /// The result card: what the food is, a fun fact, and its nutrition. Read out loud.
+/// The colors follow the food's kind: red for fruit, green for vegetables, and so on.
 struct ResultView: View {
     var food: Food
     var photo: UIImage
@@ -9,60 +10,105 @@ struct ResultView: View {
     @AppStorage("voiceOn") private var voiceOn = true
     @AppStorage("showNutrition") private var showNutrition = true
 
+    private var color: Color { food.category.color }
+
     var body: some View {
         ScrollView {
-            VStack(spacing: 24) {
-                ZStack(alignment: .bottomTrailing) {
-                    Image(uiImage: photo)
-                        .resizable()
-                        .scaledToFill()
-                        .frame(height: 260)
-                        .frame(maxWidth: .infinity)
-                        .clipShape(RoundedRectangle(cornerRadius: 32, style: .continuous))
-                    Text(food.emoji)
-                        .font(.system(size: 72))
-                        .padding(8)
+            VStack(spacing: 20) {
+                header
+
+                // What it is
+                VStack(spacing: 12) {
+                    Text(food.explanation)
+                        .font(Theme.font(.title2, weight: .medium))
+                        .foregroundStyle(Theme.ink)
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
-                .accessibilityHidden(true)
+                .card()
 
-                Text(food.callout)
-                    .font(.largeTitle.bold())
-                    .multilineTextAlignment(.center)
-                    .accessibilityAddTraits(.isHeader)
-
-                Text(food.explanation)
-                    .font(.title2)
-                    .multilineTextAlignment(.center)
-
-                Label {
-                    Text(food.funFact).font(.title3)
-                } icon: {
-                    Text("⭐️").accessibilityHidden(true)
+                // Fun fact
+                HStack(alignment: .top, spacing: 14) {
+                    Text("⭐️")
+                        .font(.system(size: 36))
+                        .accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Fun fact!")
+                            .font(Theme.font(.headline, weight: .heavy))
+                            .foregroundStyle(color)
+                        Text(food.funFact)
+                            .font(Theme.font(.title3, weight: .medium))
+                            .foregroundStyle(Theme.ink)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    Spacer(minLength: 0)
                 }
-                .padding(16)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(.yellow.opacity(0.18), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+                .padding(20)
+                .background(Color(red: 1.0, green: 0.95, blue: 0.75), in: RoundedRectangle(cornerRadius: Theme.cornerRadius, style: .continuous))
+                .accessibilityElement(children: .combine)
 
                 if showNutrition {
                     NutritionView(nutrition: food.nutrition, serving: food.serving)
                 }
 
-                Button {
-                    say()
-                } label: {
+                Button(action: say) {
                     Label("Hear it again", systemImage: "speaker.wave.2.fill")
                 }
-                .buttonStyle(BigButtonStyle(color: .blue))
+                .buttonStyle(BigButtonStyle(color: Theme.blue))
 
-                Button("Find another food", action: onFindAnother)
-                    .buttonStyle(BigButtonStyle())
+                Button(action: onFindAnother) {
+                    Label("Find another food", systemImage: "camera.fill")
+                }
+                .buttonStyle(BigButtonStyle(color: Theme.orange))
             }
-            .padding(24)
+            .padding(.horizontal, 20)
+            .padding(.bottom, 32)
         }
-        .background(Theme.background.ignoresSafeArea())
+        .background(food.category.tint.ignoresSafeArea())
+        .background(Color.white.ignoresSafeArea())
         .onAppear { if voiceOn { say() } }
         .onDisappear { Speaker.shared.stop() }
         .sensoryFeedback(.success, trigger: food.id)
+    }
+
+    /// A big colored banner with the photo, the emoji and the food's name.
+    private var header: some View {
+        VStack(spacing: 14) {
+            ZStack(alignment: .bottomTrailing) {
+                Image(uiImage: photo)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: 200, height: 200)
+                    .clipShape(Circle())
+                    .overlay(Circle().strokeBorder(.white, lineWidth: 6))
+                Text(food.emoji)
+                    .font(.system(size: 56))
+                    .padding(10)
+                    .background(.white, in: Circle())
+                    .offset(x: 12, y: 8)
+            }
+            .accessibilityHidden(true)
+
+            Text(food.category.label.uppercased())
+                .font(Theme.font(.subheadline, weight: .heavy))
+                .tracking(2)
+                .foregroundStyle(color)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 6)
+                .background(.white, in: Capsule())
+
+            Text(food.callout)
+                .font(.system(size: 38, weight: .heavy, design: .rounded))
+                .foregroundStyle(.white)
+                .multilineTextAlignment(.center)
+                .accessibilityAddTraits(.isHeader)
+        }
+        .padding(.vertical, 28)
+        .padding(.horizontal, 20)
+        .frame(maxWidth: .infinity)
+        .background(color, in: RoundedRectangle(cornerRadius: 36, style: .continuous))
+        .shadow(color: color.opacity(0.35), radius: 14, y: 8)
+        .padding(.top, 8)
     }
 
     private var spokenText: String {
@@ -85,9 +131,9 @@ struct ResultView: View {
 
 extension Food {
     static let preview = Food(
-        id: "tomato", name: "Tomato", callout: "This is a tomato!", emoji: "🍅", category: .fruit,
-        explanation: "Tomatoes grow on vines and are full of juice.",
-        funFact: "Tomatoes are really a fruit, not a vegetable!",
+        id: "tomato", name: "Tomato", callout: "This is a tomato!", emoji: "🍅", category: .vegetable,
+        explanation: "Tomatoes grow on vines and are full of juice. We eat them like a vegetable.",
+        funFact: "Tomatoes are really a fruit, because they have seeds inside.",
         serving: "1 medium tomato (123 g)",
         nutrition: Nutrition(calories: 22, carbs: 4.8, protein: 1.1, fat: 0.2, fiber: 1.5),
         visionLabels: ["tomato"], genericLabels: [], source: "USDA FoodData Central, FDC ID 170457")

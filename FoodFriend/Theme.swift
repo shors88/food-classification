@@ -101,14 +101,28 @@ struct CardModifier: ViewModifier {
 extension View {
     func card(padding: CGFloat = 20) -> some View { modifier(CardModifier(padding: padding)) }
 
-    /// Puts a frosted strip behind the clock and battery, so scrolling text
-    /// never collides with them.
-    func statusBarBackground() -> some View {
-        safeAreaInset(edge: .top, spacing: 0) {
-            Color.clear
-                .frame(height: 0)
-                .background(.regularMaterial, ignoresSafeAreaEdges: .top)
-        }
+    /// Put this on a ScrollView. Once the person scrolls, a frosted strip fades in
+    /// behind the clock and battery, so scrolling text never collides with them.
+    /// Before scrolling the strip is invisible, so the colored background stays clean.
+    func statusBarBackground() -> some View { modifier(StatusBarStrip()) }
+}
+
+private struct StatusBarStrip: ViewModifier {
+    @State private var scrolled = false
+
+    func body(content: Content) -> some View {
+        content
+            .onScrollGeometryChange(for: Bool.self) { geo in
+                geo.contentOffset.y + geo.contentInsets.top > 2
+            } action: { _, isScrolled in
+                scrolled = isScrolled
+            }
+            .safeAreaInset(edge: .top, spacing: 0) {
+                Color.clear
+                    .frame(height: 0)
+                    .background(Material.regularMaterial.opacity(scrolled ? 1 : 0), ignoresSafeAreaEdges: .top)
+                    .animation(.easeInOut(duration: 0.2), value: scrolled)
+            }
     }
 }
 
@@ -123,6 +137,7 @@ struct FitOrScroll<Content: View>: View {
                     .frame(maxWidth: .infinity, minHeight: geo.size.height)
             }
             .scrollBounceBehavior(.basedOnSize)
+            .statusBarBackground()
         }
     }
 }

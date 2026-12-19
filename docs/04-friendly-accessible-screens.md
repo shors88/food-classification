@@ -74,7 +74,8 @@ VoiceOver reads each item on screen. Pictures and emoji would be read as gibberi
 
 - Fonts use **text styles** like `.largeTitle` and `.title2` rather than fixed sizes. These grow automatically when someone turns up the text size in Settings → Accessibility → Display & Text Size → Larger Text.
 - At the very largest text sizes, screens would run off the bottom. So every screen can **scroll** when needed (`FitOrScroll` in `Theme.swift`), the three nutrition tiles **stack** on top of each other instead of sitting side by side, and the decorative emoji on the start screen hide so they don't collide with the words.
-- When a long result scrolls, a frosted strip sits behind the clock and battery (`statusBarBackground()` in `Theme.swift`) so text never runs into them.
+- When a long result scrolls, a frosted strip fades in behind the clock and battery (`statusBarBackground()` in `Theme.swift`) so text never runs into them. The strip only appears once you start scrolling, so the colored background looks clean when the screen first opens. The start screen and the "no camera" screen get it too, because with the largest text size they scroll as well.
+- With the largest text size the nutrition tiles stack on top of each other. Side by side, each tile keeps room for two lines of words so the tiles line up; stacked, there is nothing to line up with, so that empty space is dropped.
 - `@Environment(\.accessibilityReduceMotion)` tells the app whether Reduce Motion is on; if so, screens change without animating.
 - A gentle **haptic** (a small vibration) confirms each photo and each result, which helps people who can't hear well.
 

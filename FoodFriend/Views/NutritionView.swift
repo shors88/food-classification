@@ -25,16 +25,17 @@ struct NutritionView: View {
             .accessibilityLabel("\(nutrition.calories) calories")
 
             // Side by side normally; stacked when the person uses very large text.
-            let tileLayout = textSize.isAccessibilitySize
+            let stacked = textSize.isAccessibilitySize
+            let tileLayout = stacked
                 ? AnyLayout(VStackLayout(spacing: 10))
                 : AnyLayout(HStackLayout(spacing: 10))
             tileLayout {
                 MacroTile(emoji: "⚡️", name: "Carbs", meaning: "give energy",
-                          grams: nutrition.carbs, color: Color(red: 0.78, green: 0.29, blue: 0.05))
+                          grams: nutrition.carbs, color: Color(red: 0.78, green: 0.29, blue: 0.05), stacked: stacked)
                 MacroTile(emoji: "💪", name: "Protein", meaning: "builds muscles",
-                          grams: nutrition.protein, color: Theme.blue)
+                          grams: nutrition.protein, color: Theme.blue, stacked: stacked)
                 MacroTile(emoji: "🫒", name: "Fat", meaning: "stores energy",
-                          grams: nutrition.fat, color: Color(red: 0.49, green: 0.23, blue: 0.80))
+                          grams: nutrition.fat, color: Color(red: 0.49, green: 0.23, blue: 0.80), stacked: stacked)
             }
 
             DisclosureGroup(isExpanded: $showDetails) {
@@ -73,6 +74,8 @@ private struct MacroTile: View {
     var meaning: String
     var grams: Double
     var color: Color
+    /// True when the tiles sit on top of each other (very large text).
+    var stacked = false
 
     var body: some View {
         VStack(spacing: 4) {
@@ -93,10 +96,12 @@ private struct MacroTile: View {
                 .font(Theme.font(.subheadline, weight: .semibold))
                 .foregroundStyle(.white)
                 .multilineTextAlignment(.center)
-                .lineLimit(2, reservesSpace: true)
+                // Side by side, every tile saves room for 2 lines so the tiles line up.
+                // Stacked, there is nothing to line up with, so no empty line is kept.
+                .lineLimit(2, reservesSpace: !stacked)
                 .fixedSize(horizontal: false, vertical: true)
         }
-        .frame(maxWidth: .infinity, minHeight: 160, alignment: .top)
+        .frame(maxWidth: .infinity, minHeight: stacked ? nil : 160, alignment: .top)
         .padding(.vertical, 10)
         .padding(.horizontal, 4)
         .background(color, in: RoundedRectangle(cornerRadius: 22, style: .continuous))

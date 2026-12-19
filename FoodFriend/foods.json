@@ -1,0 +1,1066 @@
+[
+  {
+    "id": "apple",
+    "name": "Apple",
+    "callout": "This is an apple!",
+    "emoji": "🍎",
+    "category": "fruit",
+    "visionLabels": [
+      "apple"
+    ],
+    "explanation": "Apples grow on trees. They can be red, green or yellow, and they go crunch!",
+    "funFact": "Apples float in water because they are one quarter air.",
+    "serving": "1 medium apple (182 g)",
+    "nutrition": {
+      "calories": 95,
+      "carbs": 25.1,
+      "protein": 0.5,
+      "fat": 0.3,
+      "fiber": 4.4
+    },
+    "source": "USDA FoodData Central, FDC ID 171688: Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)"
+  },
+  {
+    "id": "banana",
+    "name": "Banana",
+    "callout": "This is a banana!",
+    "emoji": "🍌",
+    "category": "fruit",
+    "visionLabels": [
+      "banana"
+    ],
+    "explanation": "Bananas grow in big bunches on tall plants. You peel off the yellow skin to eat the soft inside.",
+    "funFact": "Bananas are berries, but strawberries are not!",
+    "serving": "1 medium banana (118 g)",
+    "nutrition": {
+      "calories": 105,
+      "carbs": 27.0,
+      "protein": 1.3,
+      "fat": 0.4,
+      "fiber": 3.1
+    },
+    "source": "USDA FoodData Central, FDC ID 173944: Bananas, raw"
+  },
+  {
+    "id": "orange",
+    "name": "Orange",
+    "callout": "This is an orange!",
+    "emoji": "🍊",
+    "category": "fruit",
+    "visionLabels": [
+      "oranges",
+      "mandarine",
+      "citrus_fruit"
+    ],
+    "explanation": "Oranges grow on trees in warm, sunny places. Inside the peel are juicy pieces called segments.",
+    "funFact": "The fruit was named before the color. Orange the color is named after the fruit!",
+    "serving": "1 medium orange (131 g)",
+    "nutrition": {
+      "calories": 62,
+      "carbs": 15.4,
+      "protein": 1.2,
+      "fat": 0.2,
+      "fiber": 3.1
+    },
+    "source": "USDA FoodData Central, FDC ID 169097: Oranges, raw, all commercial varieties"
+  },
+  {
+    "id": "grapes",
+    "name": "Grapes",
+    "callout": "These are grapes!",
+    "emoji": "🍇",
+    "category": "fruit",
+    "visionLabels": [
+      "grape"
+    ],
+    "explanation": "Grapes grow in bunches on vines. They can be green, red or purple.",
+    "funFact": "Raisins are just grapes that have dried in the sun.",
+    "serving": "1 cup (151 g)",
+    "nutrition": {
+      "calories": 104,
+      "carbs": 27.3,
+      "protein": 1.1,
+      "fat": 0.2,
+      "fiber": 1.4
+    },
+    "source": "USDA FoodData Central, FDC ID 174683: Grapes, red or green (European type, such as Thompson seedless), raw"
+  },
+  {
+    "id": "strawberries",
+    "name": "Strawberries",
+    "callout": "These are strawberries!",
+    "emoji": "🍓",
+    "category": "fruit",
+    "visionLabels": [
+      "strawberry"
+    ],
+    "explanation": "Strawberries are sweet, red berries that grow close to the ground.",
+    "funFact": "A strawberry wears its seeds on the outside. There are about 200 on each one!",
+    "serving": "1 cup (about 8) (144 g)",
+    "nutrition": {
+      "calories": 46,
+      "carbs": 11.1,
+      "protein": 1.0,
+      "fat": 0.4,
+      "fiber": 2.9
+    },
+    "source": "USDA FoodData Central, FDC ID 167762: Strawberries, raw"
+  },
+  {
+    "id": "blueberries",
+    "name": "Blueberries",
+    "callout": "These are blueberries!",
+    "emoji": "🫐",
+    "category": "fruit",
+    "visionLabels": [
+      "blueberry"
+    ],
+    "explanation": "Blueberries are tiny, round berries that grow on bushes.",
+    "funFact": "Blueberries are one of the few foods that are naturally blue.",
+    "serving": "1 cup (148 g)",
+    "nutrition": {
+      "calories": 84,
+      "carbs": 21.4,
+      "protein": 1.1,
+      "fat": 0.5,
+      "fiber": 3.6
+    },
+    "source": "USDA FoodData Central, FDC ID 171711: Blueberries, raw"
+  },
+  {
+    "id": "raspberries",
+    "name": "Raspberries",
+    "callout": "These are raspberries!",
+    "emoji": "🍓",
+    "category": "fruit",
+    "visionLabels": [
+      "raspberry"
+    ],
+    "explanation": "Raspberries are soft, red berries that grow on prickly bushes. They are hollow in the middle.",
+    "funFact": "Each raspberry is made of about 100 tiny bubbles, and each bubble has a seed.",
+    "serving": "1 cup (123 g)",
+    "nutrition": {
+      "calories": 64,
+      "carbs": 14.7,
+      "protein": 1.5,
+      "fat": 0.8,
+      "fiber": 8.0
+    },
+    "source": "USDA FoodData Central, FDC ID 167755: Raspberries, raw"
+  },
+  {
+    "id": "watermelon",
+    "name": "Watermelon",
+    "callout": "This is watermelon!",
+    "emoji": "🍉",
+    "category": "fruit",
+    "visionLabels": [
+      "watermelon"
+    ],
+    "explanation": "Watermelons are big, heavy fruits that grow on vines. They are green outside and red inside.",
+    "funFact": "A watermelon is almost all water, so it is great on a hot day.",
+    "serving": "1 cup of pieces (152 g)",
+    "nutrition": {
+      "calories": 46,
+      "carbs": 11.5,
+      "protein": 0.9,
+      "fat": 0.2,
+      "fiber": 0.6
+    },
+    "source": "USDA FoodData Central, FDC ID 167765: Watermelon, raw"
+  },
+  {
+    "id": "pineapple",
+    "name": "Pineapple",
+    "callout": "This is a pineapple!",
+    "emoji": "🍍",
+    "category": "fruit",
+    "visionLabels": [
+      "pineapple"
+    ],
+    "explanation": "Pineapples grow out of the middle of a spiky plant. They are prickly outside and sweet and yellow inside.",
+    "funFact": "One pineapple plant takes about two years to grow one pineapple.",
+    "serving": "1 cup of chunks (165 g)",
+    "nutrition": {
+      "calories": 83,
+      "carbs": 21.6,
+      "protein": 0.9,
+      "fat": 0.2,
+      "fiber": 2.3
+    },
+    "source": "USDA FoodData Central, FDC ID 169124: Pineapple, raw, all varieties"
+  },
+  {
+    "id": "mango",
+    "name": "Mango",
+    "callout": "This is a mango!",
+    "emoji": "🥭",
+    "category": "fruit",
+    "visionLabels": [
+      "mango"
+    ],
+    "explanation": "Mangoes grow on big trees in hot places. The inside is orange, sweet and juicy.",
+    "funFact": "Mango trees can live for more than 100 years.",
+    "serving": "1 cup of pieces (165 g)",
+    "nutrition": {
+      "calories": 99,
+      "carbs": 24.7,
+      "protein": 1.4,
+      "fat": 0.6,
+      "fiber": 2.6
+    },
+    "source": "USDA FoodData Central, FDC ID 169910: Mangos, raw"
+  },
+  {
+    "id": "pear",
+    "name": "Pear",
+    "callout": "This is a pear!",
+    "emoji": "🍐",
+    "category": "fruit",
+    "visionLabels": [
+      "pear"
+    ],
+    "explanation": "Pears grow on trees. They are round at the bottom and skinny at the top.",
+    "funFact": "Pears get sweeter and softer after they are picked.",
+    "serving": "1 medium pear (178 g)",
+    "nutrition": {
+      "calories": 101,
+      "carbs": 27.1,
+      "protein": 0.6,
+      "fat": 0.2,
+      "fiber": 5.5
+    },
+    "source": "USDA FoodData Central, FDC ID 169118: Pears, raw"
+  },
+  {
+    "id": "peach",
+    "name": "Peach",
+    "callout": "This is a peach!",
+    "emoji": "🍑",
+    "category": "fruit",
+    "visionLabels": [
+      "peach",
+      "nectarine"
+    ],
+    "explanation": "Peaches grow on trees. They have soft, fuzzy skin and a big hard pit in the middle.",
+    "funFact": "A nectarine is a peach without the fuzz.",
+    "serving": "1 medium peach (150 g)",
+    "nutrition": {
+      "calories": 59,
+      "carbs": 14.3,
+      "protein": 1.4,
+      "fat": 0.4,
+      "fiber": 2.3
+    },
+    "source": "USDA FoodData Central, FDC ID 169928: Peaches, yellow, raw"
+  },
+  {
+    "id": "cherries",
+    "name": "Cherries",
+    "callout": "These are cherries!",
+    "emoji": "🍒",
+    "category": "fruit",
+    "visionLabels": [
+      "cherry"
+    ],
+    "explanation": "Cherries are small, round, red fruits that grow on trees. Each one has a hard pit inside.",
+    "funFact": "One cherry tree can grow thousands of cherries in a year.",
+    "serving": "1 cup (138 g)",
+    "nutrition": {
+      "calories": 87,
+      "carbs": 22.1,
+      "protein": 1.5,
+      "fat": 0.3,
+      "fiber": 2.9
+    },
+    "source": "USDA FoodData Central, FDC ID 171719: Cherries, sweet, raw"
+  },
+  {
+    "id": "lemon",
+    "name": "Lemon",
+    "callout": "This is a lemon!",
+    "emoji": "🍋",
+    "category": "fruit",
+    "visionLabels": [
+      "lemon",
+      "lime"
+    ],
+    "explanation": "Lemons are yellow fruits that grow on trees. They taste very sour!",
+    "funFact": "A few lemons with metal strips stuck in them can make a tiny battery!",
+    "serving": "1 lemon (58 g)",
+    "nutrition": {
+      "calories": 17,
+      "carbs": 5.4,
+      "protein": 0.6,
+      "fat": 0.2,
+      "fiber": 1.6
+    },
+    "source": "USDA FoodData Central, FDC ID 167746: Lemons, raw, without peel"
+  },
+  {
+    "id": "kiwi",
+    "name": "Kiwi",
+    "callout": "This is a kiwi!",
+    "emoji": "🥝",
+    "category": "fruit",
+    "visionLabels": [
+      "kiwi"
+    ],
+    "explanation": "Kiwis are brown and fuzzy outside, and bright green with tiny black seeds inside.",
+    "funFact": "Kiwis are named after a small brown bird from New Zealand.",
+    "serving": "1 kiwi (69 g)",
+    "nutrition": {
+      "calories": 42,
+      "carbs": 10.1,
+      "protein": 0.8,
+      "fat": 0.4,
+      "fiber": 2.1
+    },
+    "source": "USDA FoodData Central, FDC ID 168153: Kiwifruit, green, raw"
+  },
+  {
+    "id": "avocado",
+    "name": "Avocado",
+    "callout": "This is an avocado!",
+    "emoji": "🥑",
+    "category": "fruit",
+    "visionLabels": [
+      "avocado"
+    ],
+    "explanation": "Avocados grow on trees. They are green and creamy inside, with one big seed.",
+    "funFact": "Avocados are a fruit, and they only get soft after they are picked.",
+    "serving": "half an avocado (100 g)",
+    "nutrition": {
+      "calories": 160,
+      "carbs": 8.5,
+      "protein": 2.0,
+      "fat": 14.7,
+      "fiber": 6.7
+    },
+    "source": "USDA FoodData Central, FDC ID 171705: Avocados, raw, all commercial varieties"
+  },
+  {
+    "id": "coconut",
+    "name": "Coconut",
+    "callout": "This is a coconut!",
+    "emoji": "🥥",
+    "category": "fruit",
+    "visionLabels": [
+      "coconut"
+    ],
+    "explanation": "Coconuts grow on tall palm trees. They have a hard, hairy shell with white food and water inside.",
+    "funFact": "Coconuts can float across the ocean and grow on a new beach.",
+    "serving": "1 piece (2 x 2 inches) (45 g)",
+    "nutrition": {
+      "calories": 159,
+      "carbs": 6.9,
+      "protein": 1.5,
+      "fat": 15.1,
+      "fiber": 4.1
+    },
+    "source": "USDA FoodData Central, FDC ID 170169: Nuts, coconut meat, raw"
+  },
+  {
+    "id": "cantaloupe",
+    "name": "Cantaloupe",
+    "callout": "This is a cantaloupe!",
+    "emoji": "🍈",
+    "category": "fruit",
+    "visionLabels": [
+      "cantaloupe",
+      "melon",
+      "honeydew"
+    ],
+    "explanation": "Cantaloupe is a kind of melon. It has bumpy skin outside and is soft and orange inside.",
+    "funFact": "You can tell a melon is ready when it smells sweet at the end.",
+    "serving": "1 cup of pieces (156 g)",
+    "nutrition": {
+      "calories": 53,
+      "carbs": 12.7,
+      "protein": 1.3,
+      "fat": 0.3,
+      "fiber": 1.4
+    },
+    "source": "USDA FoodData Central, FDC ID 169092: Melons, cantaloupe, raw"
+  },
+  {
+    "id": "plum",
+    "name": "Plum",
+    "callout": "This is a plum!",
+    "emoji": "🟣",
+    "category": "fruit",
+    "visionLabels": [
+      "plum"
+    ],
+    "explanation": "Plums are small, round fruits that grow on trees. They can be purple, red or yellow.",
+    "funFact": "A dried plum is called a prune.",
+    "serving": "1 plum (66 g)",
+    "nutrition": {
+      "calories": 30,
+      "carbs": 7.5,
+      "protein": 0.5,
+      "fat": 0.2,
+      "fiber": 0.9
+    },
+    "source": "USDA FoodData Central, FDC ID 169949: Plums, raw"
+  },
+  {
+    "id": "tomato",
+    "name": "Tomato",
+    "callout": "This is a tomato!",
+    "emoji": "🍅",
+    "category": "vegetable",
+    "visionLabels": [
+      "tomato"
+    ],
+    "explanation": "Tomatoes grow on vines and are full of juice. We eat them like a vegetable.",
+    "funFact": "Tomatoes are really a fruit, because they have seeds inside.",
+    "serving": "1 medium tomato (123 g)",
+    "nutrition": {
+      "calories": 22,
+      "carbs": 4.8,
+      "protein": 1.1,
+      "fat": 0.2,
+      "fiber": 1.5
+    },
+    "source": "USDA FoodData Central, FDC ID 170457: Tomatoes, red, ripe, raw, year round average"
+  },
+  {
+    "id": "carrot",
+    "name": "Carrot",
+    "callout": "This is a carrot!",
+    "emoji": "🥕",
+    "category": "vegetable",
+    "visionLabels": [
+      "carrot"
+    ],
+    "explanation": "Carrots grow under the ground. The orange part we eat is the root.",
+    "funFact": "The first carrots were purple, not orange!",
+    "serving": "1 medium carrot (61 g)",
+    "nutrition": {
+      "calories": 25,
+      "carbs": 5.8,
+      "protein": 0.6,
+      "fat": 0.1,
+      "fiber": 1.7
+    },
+    "source": "USDA FoodData Central, FDC ID 170393: Carrots, raw"
+  },
+  {
+    "id": "broccoli",
+    "name": "Broccoli",
+    "callout": "This is broccoli!",
+    "emoji": "🥦",
+    "category": "vegetable",
+    "visionLabels": [
+      "broccoli"
+    ],
+    "explanation": "Broccoli looks like a little green tree. We eat the stalk and the bumpy top.",
+    "funFact": "The bumpy top of broccoli is made of tiny flower buds.",
+    "serving": "1 cup chopped (91 g)",
+    "nutrition": {
+      "calories": 31,
+      "carbs": 6.0,
+      "protein": 2.6,
+      "fat": 0.3,
+      "fiber": 2.4
+    },
+    "source": "USDA FoodData Central, FDC ID 170379: Broccoli, raw"
+  },
+  {
+    "id": "cucumber",
+    "name": "Cucumber",
+    "callout": "This is a cucumber!",
+    "emoji": "🥒",
+    "category": "vegetable",
+    "visionLabels": [
+      "cucumber"
+    ],
+    "explanation": "Cucumbers grow on vines. They are long and green, and cool and crunchy inside.",
+    "funFact": "Pickles are cucumbers that soaked in salty water.",
+    "serving": "1 cup of slices (104 g)",
+    "nutrition": {
+      "calories": 16,
+      "carbs": 3.8,
+      "protein": 0.7,
+      "fat": 0.1,
+      "fiber": 0.5
+    },
+    "source": "USDA FoodData Central, FDC ID 168409: Cucumber, with peel, raw"
+  },
+  {
+    "id": "corn",
+    "name": "Corn",
+    "callout": "This is corn!",
+    "emoji": "🌽",
+    "category": "vegetable",
+    "visionLabels": [
+      "corn"
+    ],
+    "explanation": "Corn grows on tall plants. Each ear of corn has rows of yellow kernels.",
+    "funFact": "Popcorn is a special kind of corn that pops when it gets hot.",
+    "serving": "1 small ear (90 g)",
+    "nutrition": {
+      "calories": 77,
+      "carbs": 16.8,
+      "protein": 2.9,
+      "fat": 1.2,
+      "fiber": 1.8
+    },
+    "source": "USDA FoodData Central, FDC ID 169998: Corn, sweet, yellow, raw"
+  },
+  {
+    "id": "potato",
+    "name": "Potato",
+    "callout": "This is a potato!",
+    "emoji": "🥔",
+    "category": "vegetable",
+    "visionLabels": [
+      "potato"
+    ],
+    "explanation": "Potatoes grow under the ground. We can bake them, mash them or make them into fries.",
+    "funFact": "Potatoes were the first vegetable grown in space.",
+    "serving": "1 medium baked potato (173 g)",
+    "nutrition": {
+      "calories": 161,
+      "carbs": 36.6,
+      "protein": 4.3,
+      "fat": 0.2,
+      "fiber": 3.8
+    },
+    "source": "USDA FoodData Central, FDC ID 170093: Potatoes, baked, flesh and skin, without salt"
+  },
+  {
+    "id": "lettuce",
+    "name": "Lettuce",
+    "callout": "This is lettuce!",
+    "emoji": "🥬",
+    "category": "vegetable",
+    "visionLabels": [
+      "lettuce"
+    ],
+    "explanation": "Lettuce is made of soft green leaves. We use it in salads and sandwiches.",
+    "funFact": "Lettuce is mostly water, so it is very crunchy and cool.",
+    "serving": "1 cup shredded (36 g)",
+    "nutrition": {
+      "calories": 5,
+      "carbs": 1.0,
+      "protein": 0.5,
+      "fat": 0.1,
+      "fiber": 0.5
+    },
+    "source": "USDA FoodData Central, FDC ID 169249: Lettuce, green leaf, raw"
+  },
+  {
+    "id": "bell_pepper",
+    "name": "Bell pepper",
+    "callout": "This is a bell pepper!",
+    "emoji": "🫑",
+    "category": "vegetable",
+    "visionLabels": [
+      "bell_pepper",
+      "pepper_veggie"
+    ],
+    "explanation": "Bell peppers are crunchy and sweet, not spicy. They can be green, red, yellow or orange.",
+    "funFact": "Red peppers are just green peppers that stayed on the plant longer.",
+    "serving": "1 medium pepper (119 g)",
+    "nutrition": {
+      "calories": 31,
+      "carbs": 7.2,
+      "protein": 1.2,
+      "fat": 0.4,
+      "fiber": 2.5
+    },
+    "source": "USDA FoodData Central, FDC ID 170108: Peppers, sweet, red, raw"
+  },
+  {
+    "id": "onion",
+    "name": "Onion",
+    "callout": "This is an onion!",
+    "emoji": "🧅",
+    "category": "vegetable",
+    "visionLabels": [
+      "onion"
+    ],
+    "explanation": "Onions grow under the ground. They are made of lots of layers, one inside another.",
+    "funFact": "Cutting an onion can make your eyes water, even if you are not sad!",
+    "serving": "1 medium onion (110 g)",
+    "nutrition": {
+      "calories": 44,
+      "carbs": 10.3,
+      "protein": 1.2,
+      "fat": 0.1,
+      "fiber": 1.9
+    },
+    "source": "USDA FoodData Central, FDC ID 170000: Onions, raw"
+  },
+  {
+    "id": "mushroom",
+    "name": "Mushroom",
+    "callout": "This is a mushroom!",
+    "emoji": "🍄",
+    "category": "vegetable",
+    "visionLabels": [
+      "mushroom"
+    ],
+    "explanation": "Mushrooms are not plants. They are fungi, and they grow in dark, damp places.",
+    "funFact": "Never eat a mushroom you find outside. Only eat mushrooms from the store.",
+    "serving": "1 cup of pieces (70 g)",
+    "nutrition": {
+      "calories": 15,
+      "carbs": 2.3,
+      "protein": 2.2,
+      "fat": 0.2,
+      "fiber": 0.7
+    },
+    "source": "USDA FoodData Central, FDC ID 169251: Mushrooms, white, raw"
+  },
+  {
+    "id": "cauliflower",
+    "name": "Cauliflower",
+    "callout": "This is cauliflower!",
+    "emoji": "🥦",
+    "category": "vegetable",
+    "visionLabels": [
+      "cauliflower"
+    ],
+    "explanation": "Cauliflower looks like white broccoli. It has a big bumpy head and green leaves.",
+    "funFact": "Cauliflower can also be orange or purple.",
+    "serving": "1 cup chopped (107 g)",
+    "nutrition": {
+      "calories": 27,
+      "carbs": 5.3,
+      "protein": 2.1,
+      "fat": 0.3,
+      "fiber": 2.1
+    },
+    "source": "USDA FoodData Central, FDC ID 169986: Cauliflower, raw"
+  },
+  {
+    "id": "peas",
+    "name": "Peas",
+    "callout": "These are peas!",
+    "emoji": "🫛",
+    "category": "vegetable",
+    "visionLabels": [
+      "pea"
+    ],
+    "explanation": "Peas are small, round and green. They grow in a pod, like little friends in a sleeping bag.",
+    "funFact": "One pea pod usually holds about 8 peas.",
+    "serving": "half a cup (80 g)",
+    "nutrition": {
+      "calories": 62,
+      "carbs": 11.4,
+      "protein": 4.1,
+      "fat": 0.2,
+      "fiber": 3.6
+    },
+    "source": "USDA FoodData Central, FDC ID 170017: Peas, green, frozen, cooked, boiled, drained, without salt"
+  },
+  {
+    "id": "pumpkin",
+    "name": "Pumpkin",
+    "callout": "This is a pumpkin!",
+    "emoji": "🎃",
+    "category": "vegetable",
+    "visionLabels": [
+      "pumpkin"
+    ],
+    "explanation": "Pumpkins are big orange squash that grow on vines. People carve them and bake them into pie.",
+    "funFact": "The biggest pumpkins weigh more than a small car!",
+    "serving": "half a cup mashed (122 g)",
+    "nutrition": {
+      "calories": 24,
+      "carbs": 6.0,
+      "protein": 0.9,
+      "fat": 0.1,
+      "fiber": 1.3
+    },
+    "source": "USDA FoodData Central, FDC ID 168449: Pumpkin, cooked, boiled, drained, without salt"
+  },
+  {
+    "id": "celery",
+    "name": "Celery",
+    "callout": "This is celery!",
+    "emoji": "🥬",
+    "category": "vegetable",
+    "visionLabels": [
+      "celery"
+    ],
+    "explanation": "Celery has long, green, crunchy stalks. It is full of water.",
+    "funFact": "Celery makes a loud crunch because it is full of water and strings.",
+    "serving": "1 medium stalk (40 g)",
+    "nutrition": {
+      "calories": 6,
+      "carbs": 1.2,
+      "protein": 0.3,
+      "fat": 0.1,
+      "fiber": 0.6
+    },
+    "source": "USDA FoodData Central, FDC ID 169988: Celery, raw"
+  },
+  {
+    "id": "green_beans",
+    "name": "Green beans",
+    "callout": "These are green beans!",
+    "emoji": "🫛",
+    "category": "vegetable",
+    "visionLabels": [
+      "green_beans",
+      "bean"
+    ],
+    "explanation": "Green beans are long, thin pods that grow on plants. We eat the whole pod.",
+    "funFact": "Green beans are also called snap beans, because they snap when you break them.",
+    "serving": "1 cup (100 g)",
+    "nutrition": {
+      "calories": 31,
+      "carbs": 7.0,
+      "protein": 1.8,
+      "fat": 0.2,
+      "fiber": 2.7
+    },
+    "source": "USDA FoodData Central, FDC ID 169961: Beans, snap, green, raw"
+  },
+  {
+    "id": "zucchini",
+    "name": "Zucchini",
+    "callout": "This is a zucchini!",
+    "emoji": "🥒",
+    "category": "vegetable",
+    "visionLabels": [
+      "zucchini"
+    ],
+    "explanation": "Zucchini is a long green squash. It looks like a cucumber but is soft when cooked.",
+    "funFact": "Zucchini plants also grow big yellow flowers that people can eat.",
+    "serving": "1 cup sliced (113 g)",
+    "nutrition": {
+      "calories": 19,
+      "carbs": 3.5,
+      "protein": 1.4,
+      "fat": 0.4,
+      "fiber": 1.1
+    },
+    "source": "USDA FoodData Central, FDC ID 169291: Squash, summer, zucchini, includes skin, raw"
+  },
+  {
+    "id": "bread",
+    "name": "Bread",
+    "callout": "This is bread!",
+    "emoji": "🍞",
+    "category": "grain",
+    "visionLabels": [
+      "bread",
+      "white_bread"
+    ],
+    "explanation": "Bread is baked from flour, water and yeast. We use it for toast and sandwiches.",
+    "funFact": "Yeast makes tiny bubbles that help bread puff up.",
+    "serving": "1 slice (25 g)",
+    "nutrition": {
+      "calories": 67,
+      "carbs": 12.4,
+      "protein": 2.2,
+      "fat": 0.8,
+      "fiber": 0.7
+    },
+    "source": "USDA FoodData Central, FDC ID 174924: Bread, white, commercially prepared (includes soft bread crumbs)"
+  },
+  {
+    "id": "bagel",
+    "name": "Bagel",
+    "callout": "This is a bagel!",
+    "emoji": "🥯",
+    "category": "grain",
+    "visionLabels": [
+      "bagel"
+    ],
+    "explanation": "A bagel is round bread with a hole in the middle. It is chewy inside.",
+    "funFact": "Bagels are boiled in water before they are baked.",
+    "serving": "1 medium bagel (105 g)",
+    "nutrition": {
+      "calories": 277,
+      "carbs": 55.0,
+      "protein": 11.1,
+      "fat": 1.4,
+      "fiber": 1.7
+    },
+    "source": "USDA FoodData Central, FDC ID 174899: Bagels, plain, enriched, with calcium propionate (includes onion, poppy, sesame)"
+  },
+  {
+    "id": "pancake",
+    "name": "Pancake",
+    "callout": "This is a pancake!",
+    "emoji": "🥞",
+    "category": "grain",
+    "visionLabels": [
+      "pancake"
+    ],
+    "explanation": "Pancakes are flat, round cakes cooked in a pan. Many people eat them for breakfast.",
+    "funFact": "Bubbles on top of a pancake mean it is time to flip it.",
+    "serving": "1 small pancake (4 inches) (38 g)",
+    "nutrition": {
+      "calories": 86,
+      "carbs": 10.8,
+      "protein": 2.4,
+      "fat": 3.7,
+      "fiber": null
+    },
+    "source": "USDA FoodData Central, FDC ID 175009: Pancakes, plain, prepared from recipe"
+  },
+  {
+    "id": "waffle",
+    "name": "Waffle",
+    "callout": "This is a waffle!",
+    "emoji": "🧇",
+    "category": "grain",
+    "visionLabels": [
+      "waffle"
+    ],
+    "explanation": "A waffle is cooked in a special pan that makes little squares on it.",
+    "funFact": "The little squares hold syrup like tiny pools.",
+    "serving": "1 waffle (33 g)",
+    "nutrition": {
+      "calories": 103,
+      "carbs": 16.3,
+      "protein": 2.4,
+      "fat": 3.2,
+      "fiber": 0.8
+    },
+    "source": "USDA FoodData Central, FDC ID 175048: Waffles, plain, frozen, ready -to-heat, toasted"
+  },
+  {
+    "id": "rice",
+    "name": "Rice",
+    "callout": "This is rice!",
+    "emoji": "🍚",
+    "category": "grain",
+    "visionLabels": [
+      "rice"
+    ],
+    "explanation": "Rice is made of tiny grains that grow on a grass plant. It gets soft when cooked.",
+    "funFact": "More than half the people in the world eat rice every day.",
+    "serving": "1 cup cooked (158 g)",
+    "nutrition": {
+      "calories": 205,
+      "carbs": 44.5,
+      "protein": 4.3,
+      "fat": 0.4,
+      "fiber": 0.6
+    },
+    "source": "USDA FoodData Central, FDC ID 168878: Rice, white, long-grain, regular, enriched, cooked"
+  },
+  {
+    "id": "pasta",
+    "name": "Pasta",
+    "callout": "This is pasta!",
+    "emoji": "🍝",
+    "category": "grain",
+    "visionLabels": [
+      "pasta",
+      "spaghetti"
+    ],
+    "explanation": "Pasta is made from flour and water. It comes in fun shapes like long noodles, tubes and bows.",
+    "funFact": "There are hundreds of different pasta shapes.",
+    "serving": "1 cup cooked (140 g)",
+    "nutrition": {
+      "calories": 221,
+      "carbs": 43.2,
+      "protein": 8.1,
+      "fat": 1.3,
+      "fiber": 2.5
+    },
+    "source": "USDA FoodData Central, FDC ID 169737: Pasta, cooked, enriched, without added salt"
+  },
+  {
+    "id": "cereal",
+    "name": "Cereal",
+    "callout": "This is cereal!",
+    "emoji": "🥣",
+    "category": "grain",
+    "visionLabels": [
+      "cereal"
+    ],
+    "explanation": "Cereal is made from grains like oats, corn or wheat. People often eat it with milk.",
+    "funFact": "Breakfast cereal was invented more than 100 years ago.",
+    "serving": "1 cup (28 g)",
+    "nutrition": {
+      "calories": 104,
+      "carbs": 20.5,
+      "protein": 3.5,
+      "fat": 1.8,
+      "fiber": 2.8
+    },
+    "source": "USDA FoodData Central, FDC ID 173884: Cereals ready-to-eat, GENERAL MILLS, CHEERIOS"
+  },
+  {
+    "id": "oatmeal",
+    "name": "Oatmeal",
+    "callout": "This is oatmeal!",
+    "emoji": "🥣",
+    "category": "grain",
+    "visionLabels": [
+      "oatmeal"
+    ],
+    "explanation": "Oatmeal is made by cooking oats in water or milk. It is warm and soft.",
+    "funFact": "Oats are a grain that horses love to eat too.",
+    "serving": "1 cup cooked (234 g)",
+    "nutrition": {
+      "calories": 166,
+      "carbs": 28.1,
+      "protein": 5.9,
+      "fat": 3.6,
+      "fiber": 4.0
+    },
+    "source": "USDA FoodData Central, FDC ID 173905: Cereals, oats, regular and quick, unenriched, cooked with water (includes boiling and microwaving), without salt"
+  },
+  {
+    "id": "egg",
+    "name": "Egg",
+    "callout": "This is an egg!",
+    "emoji": "🥚",
+    "category": "protein",
+    "visionLabels": [
+      "egg",
+      "fried_egg",
+      "scrambled_eggs",
+      "omelet",
+      "yolk"
+    ],
+    "explanation": "Eggs come from chickens. Inside the shell are the white part and the yellow yolk.",
+    "funFact": "Spin an egg: a cooked egg spins fast, but a raw egg wobbles.",
+    "serving": "1 large egg (50 g)",
+    "nutrition": {
+      "calories": 78,
+      "carbs": 0.6,
+      "protein": 6.3,
+      "fat": 5.3,
+      "fiber": 0.0
+    },
+    "source": "USDA FoodData Central, FDC ID 173424: Egg, whole, cooked, hard-boiled"
+  },
+  {
+    "id": "cheese",
+    "name": "Cheese",
+    "callout": "This is cheese!",
+    "emoji": "🧀",
+    "category": "dairy",
+    "visionLabels": [
+      "cheese"
+    ],
+    "explanation": "Cheese is made from milk. It can be soft or hard, mild or strong.",
+    "funFact": "Some cheeses have holes made by tiny bubbles of air.",
+    "serving": "1 slice (28 g)",
+    "nutrition": {
+      "calories": 113,
+      "carbs": 0.9,
+      "protein": 6.4,
+      "fat": 9.3,
+      "fiber": 0.0
+    },
+    "source": "USDA FoodData Central, FDC ID 173414: Cheese, cheddar (Includes foods for USDA's Food Distribution Program)"
+  },
+  {
+    "id": "yogurt",
+    "name": "Yogurt",
+    "callout": "This is yogurt!",
+    "emoji": "🥄",
+    "category": "dairy",
+    "visionLabels": [
+      "yogurt"
+    ],
+    "explanation": "Yogurt is made from milk with helpful tiny living things called bacteria. It is thick and creamy.",
+    "funFact": "The helpful bacteria in yogurt are good for your tummy.",
+    "serving": "1 small cup (6 oz) (170 g)",
+    "nutrition": {
+      "calories": 104,
+      "carbs": 7.9,
+      "protein": 5.9,
+      "fat": 5.5,
+      "fiber": 0.0
+    },
+    "source": "USDA FoodData Central, FDC ID 171284: Yogurt, plain, whole milk"
+  },
+  {
+    "id": "popcorn",
+    "name": "Popcorn",
+    "callout": "This is popcorn!",
+    "emoji": "🍿",
+    "category": "snack",
+    "visionLabels": [
+      "popcorn"
+    ],
+    "explanation": "Popcorn is made from special corn kernels that pop open when they get hot.",
+    "funFact": "A kernel pops because the water inside turns into steam.",
+    "serving": "3 cups (24 g)",
+    "nutrition": {
+      "calories": 93,
+      "carbs": 18.7,
+      "protein": 3.1,
+      "fat": 1.1,
+      "fiber": 3.5
+    },
+    "source": "USDA FoodData Central, FDC ID 167959: Snacks, popcorn, air-popped"
+  },
+  {
+    "id": "pretzel",
+    "name": "Pretzel",
+    "callout": "This is a pretzel!",
+    "emoji": "🥨",
+    "category": "snack",
+    "visionLabels": [
+      "pretzel"
+    ],
+    "explanation": "Pretzels are baked bread twisted into a knot. They are often salty.",
+    "funFact": "Some people say the pretzel shape looks like arms crossed in a hug.",
+    "serving": "about 5 small twists (28 g)",
+    "nutrition": {
+      "calories": 108,
+      "carbs": 22.5,
+      "protein": 2.8,
+      "fat": 0.8,
+      "fiber": 1.0
+    },
+    "source": "USDA FoodData Central, FDC ID 167555: Snacks, pretzels, hard, plain, salted"
+  },
+  {
+    "id": "peanuts",
+    "name": "Peanuts",
+    "callout": "These are peanuts!",
+    "emoji": "🥜",
+    "category": "protein",
+    "visionLabels": [
+      "peanut"
+    ],
+    "explanation": "Peanuts grow under the ground in a shell. Peanut butter is made from them.",
+    "funFact": "Peanuts are not really nuts. They are in the same family as beans and peas.",
+    "serving": "a small handful (1 oz) (28 g)",
+    "nutrition": {
+      "calories": 164,
+      "carbs": 6.0,
+      "protein": 6.8,
+      "fat": 13.9,
+      "fiber": 2.4
+    },
+    "source": "USDA FoodData Central, FDC ID 173806: Peanuts, all types, dry-roasted, without salt"
+  },
+  {
+    "id": "pizza",
+    "name": "Pizza",
+    "callout": "This is pizza!",
+    "emoji": "🍕",
+    "category": "grain",
+    "visionLabels": [
+      "pizza"
+    ],
+    "explanation": "Pizza is flat bread with tomato sauce and cheese on top, baked in a hot oven.",
+    "funFact": "Pizza first came from Naples, a city in Italy.",
+    "serving": "1 slice (107 g)",
+    "nutrition": {
+      "calories": 285,
+      "carbs": 35.7,
+      "protein": 12.2,
+      "fat": 10.4,
+      "fiber": 2.5
+    },
+    "source": "USDA FoodData Central, FDC ID 173292: Fast Food, Pizza Chain, 14\" pizza, cheese topping, regular crust"
+  }
+]

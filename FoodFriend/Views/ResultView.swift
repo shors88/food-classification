@@ -87,5 +87,5 @@ extension Food {
         funFact: "Tomatoes are really a fruit, not a vegetable!",
         serving: "1 medium tomato (123 g)",
         nutrition: Nutrition(calories: 22, carbs: 4.8, protein: 1.1, fat: 0.2, fiber: 1.5),
-        visionLabels: ["tomato"], source: "USDA FoodData Central, FDC ID 170457")
+        visionLabels: ["tomato"], genericLabels: [], source: "USDA FoodData Central, FDC ID 170457")
 }

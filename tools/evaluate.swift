@@ -9,7 +9,7 @@
 import Foundation
 import Vision
 
-struct Food: Decodable { let id: String; let visionLabels: [String] }
+struct Food: Decodable { let id: String; let visionLabels: [String]; let genericLabels: [String] }
 
 let args = CommandLine.arguments
 guard args.count >= 2 else {
@@ -22,8 +22,13 @@ let guessThreshold: Float = 0.05
 
 let foods = try JSONDecoder().decode([Food].self,
                                      from: Data(contentsOf: URL(fileURLWithPath: "FoodFriend/foods.json")))
+let genericPenalty: Float = 0.1
 var labelToFood: [String: String] = [:]
-for f in foods { for l in f.visionLabels { labelToFood[l] = f.id } }
+var generic = Set<String>()
+for f in foods {
+    for l in f.visionLabels { labelToFood[l] = f.id }
+    for l in f.genericLabels { labelToFood[l] = f.id; generic.insert(l) }
+}
 
 var total = 0, correct = 0, wrong = 0, unsure = 0, guessedRight = 0
 var perFood: [String: (n: Int, ok: Int)] = [:]
@@ -42,11 +47,14 @@ for folder in try fm.contentsOfDirectory(atPath: photosURL.path).sorted() {
         guard (try? handler.perform([request])) != nil, let results = request.results else { continue }
 
         // Same decision rule as FoodRecognizer.decide in the app.
+        let scored = results.compactMap { obs -> (String, Float)? in
+            guard let id = labelToFood[obs.identifier] else { return nil }
+            return (id, obs.confidence - (generic.contains(obs.identifier) ? genericPenalty : 0))
+        }
         var seen = Set<String>()
         var matches: [(String, Float)] = []
-        for obs in results.sorted(by: { $0.confidence > $1.confidence }) {
-            guard let id = labelToFood[obs.identifier], !seen.contains(id) else { continue }
-            seen.insert(id); matches.append((id, obs.confidence))
+        for m in scored.sorted(by: { $0.1 > $1.1 }) where !seen.contains(m.0) {
+            seen.insert(m.0); matches.append(m)
         }
         total += 1
         var entry = perFood[folder] ?? (0, 0)

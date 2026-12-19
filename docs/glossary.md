@@ -5,15 +5,23 @@ Plain-language meanings of every technical word used in this course, in alphabet
 - **App** – a program that runs on a phone, tablet or computer.
 - **Apple Account** – your Apple login (formerly called Apple ID). The same one you use for iCloud or the App Store.
 - **AVFoundation** – Apple's toolbox of code for working with the camera, audio and video.
+- **Branch** – a named copy of the project's history. This course saves each chapter's finished code as a branch, like `chapter-03`.
 - **Build** – turning your code into an app the iPhone can run. Xcode does this when you press the ▶ Run button.
 - **Bundle identifier** – a unique name for your app, written backwards like a web address (for example `com.yourname.FoodFriend`). No two apps can share one.
+- **Classifier** – a program that looks at something, like a photo, and sorts it into one of several groups, like "apple" or "banana".
 - **Clone** – downloading a full copy of a project from GitHub to your computer.
+- **Confidence** – how sure a classifier is about its answer, from 0 (not at all) to 1 (completely sure).
 - **Code** – written instructions that tell the computer what to do.
 - **Commit** – a saved snapshot of your project at one moment, with a short note about what changed.
+- **Dataset** – a collection of examples, like thousands of labeled food photos, used to teach or test a model.
 - **Error** – a message from Xcode saying something is wrong and the app can't be built. Shown with a red icon.
+- **FDC ID** – the number USDA FoodData Central gives each food, so anyone can look up where a nutrition number came from.
 - **Folder** – a container for files on your computer, also called a directory.
+- **JSON** – a simple text format for storing data, made of names and values, like `"calories": 95`.
 - **Git** – a tool that remembers every saved version (commit) of your project, so you can always go back.
 - **GitHub** – a website that stores Git projects online so they can be shared.
+- **Machine learning** – teaching a computer by showing it many examples instead of writing every rule by hand.
+- **Model** – the result of machine learning: a file that can make a guess, like which food is in a photo.
 - **Permission** – iOS asking the person whether an app may use something private, like the camera.
 - **Preview** – a live picture of a screen shown inside Xcode, next to its code, that updates as you type.
 - **Project** – all the files that make up one app.
@@ -21,10 +29,14 @@ Plain-language meanings of every technical word used in this course, in alphabet
 - **Run** – building the app and opening it on the Simulator or an iPhone.
 - **Signing** – Apple's way of checking who made an app before an iPhone will open it. Xcode does this automatically with your Apple Account.
 - **Simulator** – a pretend iPhone that runs in a window on your Mac. It has no real camera.
+- **SR Legacy** – a large USDA table of nutrition facts for basic foods. It's public domain, so anyone may use it.
 - **Swift** – the programming language used to write iPhone apps.
 - **SwiftUI** – Apple's way of describing screens in Swift: you say *what* should be on screen and SwiftUI draws it.
-- **Tag** – a name stuck on one commit so it is easy to find later, like `chapter-02`.
+- **Text-to-speech** – the computer reading text out loud in a voice.
 - **Terminal** – a Mac app where you type commands instead of clicking. Find it with Spotlight (⌘ + Space, then type "Terminal").
+- **USDA** – the United States Department of Agriculture, which publishes free nutrition data.
 - **View** – one piece of a screen in SwiftUI, such as a button, a picture or a whole screen.
+- **Vision** – Apple's built-in toolbox for understanding pictures. It includes a classifier that knows about 1,300 kinds of things.
+- **VoiceOver** – the iPhone's screen reader. It speaks what is on screen for people who are blind or have low vision.
 - **Warning** – a message from Xcode with a yellow icon. The app still runs, but something could be improved.
 - **Xcode** – Apple's free app for building iPhone, iPad and Mac apps.

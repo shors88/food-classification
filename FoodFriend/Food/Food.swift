@@ -22,6 +22,9 @@ struct Food: Codable, Identifiable, Hashable {
     let nutrition: Nutrition
     /// Labels from Apple's built-in Vision classifier that mean this food.
     let visionLabels: [String]
+    /// Broader Vision labels, like "melon" for cantaloupe, that only count
+    /// when no more specific label scores about as high.
+    let genericLabels: [String]
     /// Where the nutrition numbers came from, so every number can be checked.
     let source: String
 }

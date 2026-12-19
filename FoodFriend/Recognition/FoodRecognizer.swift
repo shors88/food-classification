@@ -17,6 +17,9 @@ struct FoodRecognizer {
     var sureThreshold: Float = 0.3
     /// Lowest confidence for a food to be offered as a guess.
     var guessThreshold: Float = 0.05
+    /// Vision gives a broad label (like "melon") the same score as the specific one
+    /// (like "watermelon"). Broad labels lose this much so the specific one wins ties.
+    var genericPenalty: Float = 0.1
 
     func recognize(_ image: UIImage) async -> RecognitionResult {
         let observations = await Self.classify(image)
@@ -26,13 +29,16 @@ struct FoodRecognizer {
     /// The decision rule, kept separate from Vision so it can be tested.
     func decide(from labels: [(identifier: String, confidence: Float)]) -> RecognitionResult {
         // Keep only labels that mean one of our foods, best first, one entry per food.
+        let scored = labels.compactMap { label -> (food: Food, confidence: Float)? in
+            guard let food = library.food(forVisionLabel: label.identifier) else { return nil }
+            let penalty = library.isGeneric(label.identifier) ? genericPenalty : 0
+            return (food, label.confidence - penalty)
+        }
         var seen = Set<String>()
         var matches: [(food: Food, confidence: Float)] = []
-        for label in labels.sorted(by: { $0.confidence > $1.confidence }) {
-            guard let food = library.food(forVisionLabel: label.identifier),
-                  !seen.contains(food.id) else { continue }
-            seen.insert(food.id)
-            matches.append((food, label.confidence))
+        for match in scored.sorted(by: { $0.confidence > $1.confidence }) where !seen.contains(match.food.id) {
+            seen.insert(match.food.id)
+            matches.append(match)
         }
 
         if let best = matches.first, best.confidence >= sureThreshold {

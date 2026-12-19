@@ -68,11 +68,11 @@ Click `FoodFriend` → `Views` → `StartView.swift` in the Navigator. You'll se
 
 ## Jumping to a chapter's finished code
 
-Each chapter's finished code is saved with a **tag** such as `chapter-02`. If you get stuck, you can switch your copy to that version:
+Each chapter's finished code is saved as a **branch** (a named copy of the project) such as `chapter-03`. If you get stuck, you can switch your copy to that version:
 
 1. Open **Terminal** (⌘ + Space, type "Terminal").
 2. Type `cd ` (with a space), drag the project folder from Finder into the Terminal window, and press Return.
-3. Type `git checkout chapter-02` and press Return (use the chapter you want).
+3. Type `git checkout chapter-03` and press Return (use the chapter you want). To come back to the newest version, type `git checkout main`.
 
 ## Common problems
 

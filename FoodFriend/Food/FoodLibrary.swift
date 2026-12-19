@@ -4,16 +4,18 @@ import Foundation
 struct FoodLibrary {
     let foods: [Food]
     private let byVisionLabel: [String: Food]
+    private let genericLabels: Set<String>
 
     init(foods: [Food]) {
         self.foods = foods
         var map: [String: Food] = [:]
         for food in foods {
-            for label in food.visionLabels {
+            for label in food.visionLabels + food.genericLabels {
                 map[label] = food
             }
         }
         byVisionLabel = map
+        genericLabels = Set(foods.flatMap(\.genericLabels))
     }
 
     /// Reads `foods.json` from inside the app.
@@ -29,6 +31,11 @@ struct FoodLibrary {
 
     func food(forVisionLabel label: String) -> Food? {
         byVisionLabel[label]
+    }
+
+    /// True for broad labels like "melon" that cover several foods.
+    func isGeneric(_ label: String) -> Bool {
+        genericLabels.contains(label)
     }
 
     func food(id: String) -> Food? {

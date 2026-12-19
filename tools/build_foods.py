@@ -25,12 +25,13 @@ for item in content:
     if n is None:
         problems.append(f"{item['id']}: no nutrition entry")
         continue
-    for label in item["visionLabels"]:
+    for label in item["visionLabels"] + item.get("genericLabels", []):
         if label in seen_labels:
             problems.append(f"Vision label '{label}' used by both {seen_labels[label]} and {item['id']}")
         seen_labels[label] = item["id"]
     foods.append({
         **item,
+        "genericLabels": item.get("genericLabels", []),
         "serving": n["serving"],
         "nutrition": {
             "calories": n["calories"],

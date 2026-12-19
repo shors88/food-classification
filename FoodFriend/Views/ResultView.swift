@@ -7,6 +7,7 @@ struct ResultView: View {
     var onFindAnother: () -> Void
 
     @AppStorage("voiceOn") private var voiceOn = true
+    @AppStorage("showNutrition") private var showNutrition = true
 
     var body: some View {
         ScrollView {
@@ -42,7 +43,9 @@ struct ResultView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(.yellow.opacity(0.18), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
 
-                NutritionView(nutrition: food.nutrition, serving: food.serving)
+                if showNutrition {
+                    NutritionView(nutrition: food.nutrition, serving: food.serving)
+                }
 
                 Button {
                     say()

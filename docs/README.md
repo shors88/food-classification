@@ -22,8 +22,8 @@ You do **not** need any coding experience. Every new word is explained the first
 | 4 | [Building friendly, accessible screens](04-friendly-accessible-screens.md) | Build the result card, voice and VoiceOver support |
 | 5 | [Teaching the app to see](05-teaching-the-app-to-see.md) | Use Apple's built-in image classifier to name foods |
 | 6 | [Adding food facts](06-adding-food-facts.md) | Add explanations and USDA nutrition, and add your own food |
-| 7 | Testing your app | *Coming soon* |
-| 8 | Keeping the app on your iPhone, and how app stores work | *Coming soon* |
+| 7 | [Testing your app](07-testing-your-app.md) | Measure accuracy on 250 photos and act on the results |
+| 8 | [Keeping the app on your iPhone, and how app stores work](08-keeping-the-app-on-your-iphone.md) | Learn about signing, TestFlight and the App Store |
 
 ## If you get stuck
 

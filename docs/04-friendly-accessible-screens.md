@@ -81,7 +81,11 @@ VoiceOver reads each item on screen. Pictures and emoji would be read as gibberi
 
 Open `Views/NotSureView.swift`. When the app isn't confident, it doesn't guess. It says "Hmm, I'm not sure!" and, if it has ideas, shows up to two big picture buttons ("Is it one of these?"). Tapping one shows that food's result card. There's no red, no ✗ and no "wrong": just a friendly way to try again.
 
-## Step 8: Check it yourself
+## Step 8: A settings panel for grown-ups
+
+Parents and teachers may want to turn the voice off or hide nutrition. A settings button would tempt children, so the panel is hidden: **press and hold the words "Food Friend" on the start screen for 2 seconds** (`Views/GrownUpSettingsView.swift`). VoiceOver users can open it from the Actions menu on the title instead. The switches are saved with `@AppStorage`, which remembers small settings even after the app closes.
+
+## Step 9: Check it yourself
 
 1. Run the app on your iPhone and photograph a banana or an apple.
 2. Turn on **VoiceOver** (Settings → Accessibility → VoiceOver) and swipe right through the result screen. Does every item make sense when heard, without looking?

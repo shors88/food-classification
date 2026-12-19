@@ -94,7 +94,7 @@ if let image = await camera.capturePhoto() {
 1. Plug in your iPhone, choose it in the device menu, and press **▶ Run**.
 2. Tap **Let's look!**. iOS asks for camera permission. Tap **Allow**.
 3. Point the camera at a piece of fruit inside the dashed frame and tap **What is it?**.
-4. You'll see your photo and "Great photo!". Tap **Find another food** to go back to the camera.
+4. You'll see your photo. (In this chapter's version the app says "Great photo!"; from chapter 4 on, it tells you what the food is.) Tap **Find another food** to go back to the camera.
 
 > 📸 *Screenshot to add: the camera screen with a tomato inside the aiming frame.*
 
@@ -109,4 +109,4 @@ Turn on **VoiceOver** (Settings → Accessibility → VoiceOver, or triple-click
 - **"I can't find a camera".** You're running in the Simulator. Use a real iPhone, or tap Use a pretend photo.
 - **The picture is frozen after coming back to the app.** Go back to the start screen and tap Let's look! again.
 
-**Next:** Chapter 4: Building friendly, accessible screens *(coming soon)*
+**Next:** [Chapter 4: Building friendly, accessible screens](04-friendly-accessible-screens.md)

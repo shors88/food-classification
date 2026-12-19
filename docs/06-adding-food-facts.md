@@ -95,4 +95,4 @@ Some rules used for every explanation:
 - **The app crashes when it starts after editing.** `foods.json` has a mistake, often a missing comma or quote. Run `python3 tools/build_foods.py` again and read the error.
 - **A new food never shows up.** Check its Vision label is spelled exactly as in Vision's list (chapter 5, Step 1), for example `oranges`, not `orange`.
 
-**Next:** Chapter 7: Testing your app *(coming soon)*
+**Next:** [Chapter 7: Testing your app](07-testing-your-app.md)

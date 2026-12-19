@@ -52,6 +52,11 @@ struct NutritionView: View {
         .card()
     }
 
+    /// Short version for the small tiles: "<1 g" instead of "less than 1 g".
+    static func shortGrams(_ value: Double) -> String {
+        value < 1 && value > 0 ? "<1 g" : "\(Int(value.rounded())) g"
+    }
+
     static func grams(_ value: Double) -> String {
         value < 1 && value > 0 ? "less than 1 g" : "\(Int(value.rounded())) g"
     }
@@ -71,7 +76,7 @@ private struct MacroTile: View {
                 .frame(width: 52, height: 52)
                 .background(.white, in: Circle())
                 .accessibilityHidden(true)
-            Text(NutritionView.grams(grams))
+            Text(NutritionView.shortGrams(grams))
                 .font(Theme.font(.title2, weight: .heavy))
                 .foregroundStyle(.white)
                 .minimumScaleFactor(0.7)
@@ -80,7 +85,7 @@ private struct MacroTile: View {
                 .font(Theme.font(.headline, weight: .bold))
                 .foregroundStyle(.white)
             Text(meaning)
-                .font(Theme.font(.caption, weight: .semibold))
+                .font(Theme.font(.subheadline, weight: .semibold))
                 .foregroundStyle(.white)
                 .multilineTextAlignment(.center)
         }

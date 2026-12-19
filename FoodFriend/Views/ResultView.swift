@@ -35,7 +35,7 @@ struct ResultView: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text("Fun fact!")
                             .font(Theme.font(.headline, weight: .heavy))
-                            .foregroundStyle(color)
+                            .foregroundStyle(Theme.ink)
                         Text(food.funFact)
                             .font(Theme.font(.title3, weight: .medium))
                             .foregroundStyle(Theme.ink)

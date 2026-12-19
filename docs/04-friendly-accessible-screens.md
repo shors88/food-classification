@@ -30,12 +30,11 @@ An `enum` is a list of possibilities, and the app is always in exactly one of th
 
 Open `Views/ResultView.swift`. From top to bottom it shows:
 
-1. The photo with the food's emoji in the corner.
-2. The **callout**, like "This is a tomato!", in large bold text.
-3. The **explanation**, one or two short sentences.
-4. A **fun fact** in a yellow box with a star.
-5. The **nutrition** card (`Views/NutritionView.swift`).
-6. Two big buttons: **Hear it again** and **Find another food**.
+1. A big **colored banner** with the photo in a circle, the food's emoji, a label for its kind (FRUIT, VEGETABLE, GRAIN…) and the **callout**, like "This is a tomato!", in large white letters. The banner's color matches the kind of food: red for fruit, green for vegetables, amber for grains.
+2. The **explanation** on a white card.
+3. A **fun fact** on a soft yellow card with a star.
+4. The **nutrition** card (`Views/NutritionView.swift`).
+5. Two big buttons: **Hear it again** (blue) and **Find another food** (orange).
 
 Everything sits inside a `ScrollView`, so if someone uses very large text, they can scroll instead of having words cut off.
 
@@ -44,8 +43,8 @@ Everything sits inside a `ScrollView`, so if someone uses very large text, they 
 Numbers like "4.8 g carbohydrate" mean little to a young child. `NutritionView.swift` turns them into:
 
 - 🔥 a **calorie** number, in large text;
-- three colored tiles: ⚡️ **Carbs** "give energy", 💪 **Protein** "builds muscles", 🫒 **Fat** "stores energy", each with its grams;
-- a **More details** section, closed by default, with the serving size and fiber for grown-ups.
+- three bold colored tiles with white text: ⚡️ **Carbs** "give energy" (orange), 💪 **Protein** "builds muscles" (blue), 🫒 **Fat** "stores energy" (purple), each with its grams;
+- a **More details for grown-ups** section, closed by default, with the serving size, fiber and the data source.
 
 ## Step 4: Reading out loud
 
@@ -81,11 +80,33 @@ VoiceOver reads each item on screen. Pictures and emoji would be read as gibberi
 
 Open `Views/NotSureView.swift`. When the app isn't confident, it doesn't guess. It says "Hmm, I'm not sure!" and, if it has ideas, shows up to two big picture buttons ("Is it one of these?"). Tapping one shows that food's result card. There's no red, no ✗ and no "wrong": just a friendly way to try again.
 
-## Step 8: A settings panel for grown-ups
+## Step 8: Colors, contrast and Dark Mode (a real bug and its fix)
+
+The first version of Food Friend looked fine in Xcode, but on a real iPhone the text was **white on a pale yellow background** and almost impossible to read. Here's why, because it's one of the most common mistakes in app design.
+
+**What went wrong.** iPhones have a **Dark Mode** (Settings → Display & Brightness). In Dark Mode, iOS automatically turns the "normal" text color (`.primary`) from black to white, expecting a dark background. But Food Friend had a fixed light cream background. Result: white text on a light background.
+
+**The fix, in three parts** (see `Theme.swift`):
+
+1. **Choose every color on purpose.** Text uses `Theme.ink`, a very dark navy, instead of `.primary`, so it never changes on its own.
+2. **Check contrast.** The guideline for readable text (WCAG AA) is a **contrast ratio of at least 4.5 to 1** between text and background. Each color in `Theme.swift` has its ratio noted next to it; for example, white text on the deep teal button is about 5.5 to 1. You can check any two colors with a free online "contrast checker".
+3. **Decide on light or dark.** Food Friend is designed as a bright, colorful app, so it always draws in light mode, set with one line in `FoodFriendApp.swift`: `.preferredColorScheme(.light)`.
+
+> **Try it yourself:** on your iPhone, switch Dark Mode on and off (Control Center → hold the brightness slider → Dark Mode) and check every screen is still easy to read. Always test both.
+
+**Making it less bland.** The redesign also added:
+
+- **Rounded, heavy fonts** (`design: .rounded`), which look friendlier to children.
+- **Color with meaning:** each kind of food has its own color, used on its result banner and guess buttons.
+- **Cards with soft shadows** to group information, instead of everything floating on one background.
+- **Icons on every button** (a camera, a speaker), so the meaning is clear even without reading.
+- **A mascot** (the smiling apple from the app icon) and a few food emoji in the start screen's background. They stay still, so nothing moves unexpectedly.
+
+## Step 9: A settings panel for grown-ups
 
 Parents and teachers may want to turn the voice off or hide nutrition. A settings button would tempt children, so the panel is hidden: **press and hold the words "Food Friend" on the start screen for 2 seconds** (`Views/GrownUpSettingsView.swift`). VoiceOver users can open it from the Actions menu on the title instead. The switches are saved with `@AppStorage`, which remembers small settings even after the app closes.
 
-## Step 9: Check it yourself
+## Step 10: Check it yourself
 
 1. Run the app on your iPhone and photograph a banana or an apple.
 2. Turn on **VoiceOver** (Settings → Accessibility → VoiceOver) and swipe right through the result screen. Does every item make sense when heard, without looking?
@@ -96,6 +117,7 @@ Parents and teachers may want to turn the voice off or hide nutrition. A setting
 
 - **No voice.** Turn up the volume. If the voice is still silent, check Settings → Accessibility → Spoken Content → Voices has an English voice downloaded.
 - **Two voices at once.** That happens only if VoiceOver is on and the app didn't notice; turn VoiceOver off and on again.
+- **Text is hard to read, or white on a light background.** Some text is using `.primary` or `.secondary` instead of a `Theme` color. See Step 8.
 - **Text cut off at the largest size.** Make sure the screen is inside a `ScrollView` and uses text styles, not fixed sizes.
 
 **Next:** [Chapter 5: Teaching the app to see](05-teaching-the-app-to-see.md)

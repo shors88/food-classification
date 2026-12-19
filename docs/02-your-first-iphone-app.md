@@ -23,22 +23,26 @@ In Xcode's Navigator (left side), open the `FoodFriend` folder. These are the fi
 Open `Views/StartView.swift`. Here is the important part, simplified:
 
 ```swift
-VStack(spacing: 32) {
-    Text("🥕")
+VStack(spacing: 24) {
+    Image("Mascot")
     Text("Food Friend")
-        .font(.largeTitle.bold())
+        .font(.system(size: 48, weight: .heavy, design: .rounded))
     Text("Show me a food and I'll tell you all about it!")
-    Button("Let's look!", action: onStart)
-        .buttonStyle(BigButtonStyle())
+    Button(action: onStart) {
+        Label("Let's look!", systemImage: "camera.fill")
+    }
+    .buttonStyle(BigButtonStyle(color: Theme.orange))
 }
 ```
 
 Read it like a recipe:
 
-- `VStack` means **stack things vertically**, one under another, with 32 points of space between them.
+- `VStack` means **stack things vertically**, one under another, with 24 points of space between them.
+- `Image("Mascot")` shows the smiling apple picture stored in `Assets.xcassets`.
 - `Text("…")` shows words on screen.
-- `.font(.largeTitle.bold())` is a **modifier**: it changes how the thing above it looks. Modifiers always start with a dot.
-- `Button("Let's look!", action: onStart)` makes a button. When it's tapped, it runs `onStart`, which moves to the camera screen.
+- `.font(...)` is a **modifier**: it changes how the thing above it looks. Modifiers always start with a dot. This one makes big, heavy, rounded letters.
+- `Button(action: onStart) { Label(...) }` makes a button with a camera icon and words. When it's tapped, it runs `onStart`, which moves to the camera screen.
+- `.buttonStyle(BigButtonStyle(...))` gives it the app's big orange pill shape, defined once in `Theme.swift` and reused for every button.
 
 > **What just happened?** SwiftUI is *declarative*: you describe what the screen should contain, and SwiftUI works out how to draw it. You never have to say "draw a pixel here".
 
@@ -49,7 +53,7 @@ Read it like a recipe:
 3. Watch the preview update by itself.
 4. Change it back to `"Food Friend"` when you're done.
 
-Try changing the 🥕 to another food emoji too. Small experiments like this are the fastest way to learn.
+Try changing the greeting text too, or the `48` font size. Small experiments like this are the fastest way to learn.
 
 ## Step 4: Run the app in the Simulator
 

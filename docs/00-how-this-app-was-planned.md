@@ -10,7 +10,7 @@ Most of the work that makes an app good happens before coding. This chapter show
 Food Friend is for **children with special needs**, often using it with a parent, teacher or therapist. That one sentence shaped almost every decision:
 
 - Many users can't read much yet, so **everything is read out loud** and every word has a picture next to it.
-- Some users have trouble with small movements, so **buttons are huge** (at least 72 points tall, compared with Apple's minimum of 44).
+- Some users have trouble with small movements, so **buttons are huge** (at least 76 points tall, compared with Apple's minimum of 44).
 - Some users are sensitive to noise and motion, so the app is **calm**: no flashing, no timers, no scores, and animation turns off when the phone's Reduce Motion setting is on.
 - A wrong answer can be upsetting, so when the app isn't sure it says **"Hmm, I'm not sure!"** instead of guessing.
 

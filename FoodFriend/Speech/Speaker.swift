@@ -4,6 +4,8 @@ import AVFoundation
 @MainActor
 final class Speaker {
     static let shared = Speaker()
+    /// The Settings key for the "Slow" voice speed.
+    static let slowVoiceKey = "slowVoice"
 
     private let synthesizer = AVSpeechSynthesizer()
 
@@ -17,8 +19,10 @@ final class Speaker {
         try? AVAudioSession.sharedInstance().setActive(true)
         let utterance = AVSpeechUtterance(string: text)
         utterance.voice = AVSpeechSynthesisVoice(language: "en-US")
-        // A little slower than normal, so it's easier to follow.
-        utterance.rate = AVSpeechUtteranceDefaultSpeechRate * 0.9
+        // Normal is already a little slower than the iPhone's usual voice, so it's easier to follow.
+        // "Slow" (chosen by a grown-up in Settings) slows it down more, for children who need extra time.
+        let slow = UserDefaults.standard.bool(forKey: Self.slowVoiceKey)
+        utterance.rate = AVSpeechUtteranceDefaultSpeechRate * (slow ? 0.7 : 0.9)
         utterance.pitchMultiplier = 1.1
         synthesizer.speak(utterance)
     }

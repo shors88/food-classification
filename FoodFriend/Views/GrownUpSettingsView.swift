@@ -1,10 +1,11 @@
 import SwiftUI
 
 /// A small settings panel for parents and teachers.
-/// It's opened by pressing and holding the app's name for 2 seconds,
-/// so children don't open it by accident.
+/// It's opened by pressing and holding the gear button (or the app's name)
+/// for 2 seconds, so children don't open it by accident.
 struct GrownUpSettingsView: View {
     @AppStorage("voiceOn") private var voiceOn = true
+    @AppStorage(Speaker.slowVoiceKey) private var slowVoice = false
     @AppStorage("showNutrition") private var showNutrition = true
     @Environment(\.dismiss) private var dismiss
 
@@ -15,9 +16,27 @@ struct GrownUpSettingsView: View {
             Form {
                 Section {
                     Toggle("Read results out loud", isOn: $voiceOn)
-                    Toggle("Show nutrition", isOn: $showNutrition)
+                    if voiceOn {
+                        Picker("Voice speed", selection: $slowVoice) {
+                            Text("Normal").tag(false)
+                            Text("Slow").tag(true)
+                        }
+                        .pickerStyle(.segmented)
+                        .accessibilityLabel("Voice speed")
+                        Button {
+                            Speaker.shared.speak("Hi! I'm Food Friend. This is how I sound.")
+                        } label: {
+                            Label("Hear the voice", systemImage: "speaker.wave.2.fill")
+                        }
+                    }
+                } header: {
+                    Text("Voice")
                 } footer: {
-                    Text("When VoiceOver is on, results are announced through VoiceOver instead.")
+                    Text("Slow gives children more time to follow along. When VoiceOver is on, results are announced through VoiceOver instead, at the VoiceOver speed.")
+                }
+
+                Section {
+                    Toggle("Show nutrition", isOn: $showNutrition)
                 }
 
                 Section("About") {
@@ -35,6 +54,7 @@ struct GrownUpSettingsView: View {
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
             .tint(Theme.teal)
+            .onDisappear { Speaker.shared.stop() }
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") { dismiss() }

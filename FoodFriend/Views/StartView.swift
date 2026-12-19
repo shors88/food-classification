@@ -18,6 +18,11 @@ struct StartView: View {
 
             FitOrScroll {
             VStack(spacing: 24) {
+                HStack {
+                    Spacer()
+                    SettingsGear { showSettings = true }
+                }
+
                 Spacer()
 
                 Image("Mascot")
@@ -56,6 +61,64 @@ struct StartView: View {
             }
         }
         .sheet(isPresented: $showSettings) { GrownUpSettingsView() }
+    }
+}
+
+/// A small gear in the corner for parents and teachers. A quick tap only shows a hint;
+/// pressing and holding for 2 seconds (while a ring fills up) opens Settings,
+/// so children don't open it by accident. VoiceOver users open it directly.
+private struct SettingsGear: View {
+    var open: () -> Void
+    @State private var pressing = false
+    @State private var showHint = false
+    @ScaledMetric(relativeTo: .title2) private var size: CGFloat = 48
+
+    var body: some View {
+        HStack(spacing: 8) {
+            if showHint {
+                Text("Grown-ups: hold for 2 seconds")
+                    .font(Theme.font(.subheadline, weight: .bold))
+                    .foregroundStyle(Theme.ink)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 8)
+                    .background(.white, in: Capsule())
+                    .fixedSize(horizontal: false, vertical: true)
+                    .transition(.opacity)
+            }
+            Image(systemName: "gearshape.fill")
+                .font(.system(size: size * 0.5, weight: .bold))
+                .foregroundStyle(Theme.inkSoft)
+                .frame(width: size, height: size)
+                .background(.white.opacity(0.85), in: Circle())
+                .overlay(
+                    // Fills up over 2 seconds while a grown-up holds the button.
+                    Circle()
+                        .trim(from: 0, to: pressing ? 1 : 0)
+                        .stroke(Theme.teal, style: StrokeStyle(lineWidth: 4, lineCap: .round))
+                        .rotationEffect(.degrees(-90))
+                        .animation(pressing ? .linear(duration: 2) : .easeOut(duration: 0.2), value: pressing)
+                )
+                .contentShape(Circle())
+                .onLongPressGesture(minimumDuration: 2) {
+                    pressing = false
+                    open()
+                } onPressingChanged: { isPressing in
+                    pressing = isPressing
+                }
+                .simultaneousGesture(TapGesture().onEnded { flashHint() })
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Grown-up settings")
+        .accessibilityAddTraits(.isButton)
+        .accessibilityAction { open() }
+    }
+
+    private func flashHint() {
+        withAnimation { showHint = true }
+        Task {
+            try? await Task.sleep(for: .seconds(3))
+            withAnimation { showHint = false }
+        }
     }
 }
 

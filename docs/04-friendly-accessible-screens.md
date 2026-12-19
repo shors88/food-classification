@@ -107,7 +107,22 @@ The first version of Food Friend looked fine in Xcode, but on a real iPhone the 
 
 ## Step 9: A settings panel for grown-ups
 
-Parents and teachers may want to turn the voice off or hide nutrition. A settings button would tempt children, so the panel is hidden: **press and hold the words "Food Friend" on the start screen for 2 seconds** (`Views/GrownUpSettingsView.swift`). VoiceOver users can open it from the Actions menu on the title instead. The switches are saved with `@AppStorage`, which remembers small settings even after the app closes.
+Parents and teachers may want to turn the voice off, slow it down, or hide nutrition (`Views/GrownUpSettingsView.swift`). The settings must be easy for a grown-up to find but hard for a child to open by accident, so:
+
+- There is a small **gear button** in the top corner of the start screen. A quick tap only shows a hint, "Grown-ups: hold for 2 seconds". **Pressing and holding it for 2 seconds** opens Settings, while a teal ring fills up around the gear so the grown-up can see it working. Children usually tap and move on, so they rarely get in.
+- Pressing and holding the words "Food Friend" for 2 seconds also works.
+- **VoiceOver** users can't easily press and hold, so for them the gear is a normal button ("Grown-up settings") that opens with a double-tap. A child using VoiceOver could open it too; that's an accepted trade-off, because a locked-out grown-up is worse.
+- The gear grows with the phone's text size (`@ScaledMetric`) and sits in the scrolling content, so at the largest sizes it never covers the title.
+
+Inside Settings:
+
+- **Read results out loud** turns the voice on or off.
+- **Voice speed: Normal or Slow.** Some children need more time to follow speech. Normal is already a little slower than the iPhone's usual voice (90%); Slow is 70%. **Hear the voice** plays a short sample so a grown-up can pick. The speed is passed to `AVSpeechUtterance.rate` in `Speech/Speaker.swift`. (With VoiceOver on, VoiceOver's own speed setting is used instead.)
+- **Show nutrition** hides or shows the nutrition card.
+
+The choices are saved with `@AppStorage`, which remembers small settings even after the app closes.
+
+**Design lesson:** a hidden feature that nobody can find might as well not exist. The first version hid Settings behind the title with no visible clue. Adding a visible gear, protected by a hold, keeps it child-safe *and* discoverable.
 
 ## Step 10: Check it yourself
 

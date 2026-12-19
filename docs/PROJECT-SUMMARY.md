@@ -17,7 +17,7 @@ Help children, including children with special needs, learn about the foods arou
 
 ## Designed for accessibility
 
-Large buttons (at least 76 pt), one choice per screen, rounded high-contrast text, and colors checked against the WCAG 4.5:1 contrast standard. The app supports VoiceOver (results are announced instead of spoken twice) and the largest Dynamic Type text sizes (layouts stack and scroll instead of cutting text off), and it stays in light mode for readability. A hidden grown-up settings panel (press and hold the title for 2 seconds) turns the voice and the nutrition tiles on or off.
+Large buttons (at least 76 pt), one choice per screen, rounded high-contrast text, and colors checked against the WCAG 4.5:1 contrast standard. The app supports VoiceOver (results are announced instead of spoken twice) and the largest Dynamic Type text sizes (layouts stack and scroll instead of cutting text off), and it stays in light mode for readability. A grown-up settings panel, opened by holding a small gear button for 2 seconds, turns the voice on or off, offers a Slow voice speed for children who need more time, and hides or shows the nutrition tiles.
 
 ## Results
 

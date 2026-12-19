@@ -21,7 +21,7 @@ Apple, banana, orange, grapes, strawberries, blueberries, raspberries, watermelo
 
 ## Settings for grown-ups
 
-Press and hold the "Food Friend" title on the start screen for 2 seconds to open Settings. There you can turn off reading results out loud, and hide the nutrition tiles.
+Press and hold the gear button in the top corner of the start screen for 2 seconds to open Settings (a quick tap just shows a hint, so children don't get in by accident). There you can turn reading results out loud on or off, choose a Normal or Slow voice speed, and hide the nutrition tiles.
 
 ## What I'd do next
 

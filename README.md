@@ -15,7 +15,7 @@ Every step of building this app, including the planning and setup and not just t
 
 ## Foods it knows (50)
 
-Apple, banana, orange, grapes, strawberries, blueberries, raspberries, watermelon, pineapple, mango, pear, peach, cherries, lemon, kiwi, avocado, coconut, cantaloupe, plum, tomato, carrot, broccoli, cucumber, corn, potato, lettuce, bell pepper, onion, mushroom, cauliflower, peas, pumpkin, celery, green beans, zucchini, bread, bagel, pancake, waffle, rice, pasta, cereal, oatmeal, egg, cheese, yogurt, popcorn, pretzel, peanuts, pizza.
+Apple, banana, orange, grapes, strawberries, blueberries, raspberries, watermelon, pineapple, mango, pear, peach, cherries, lemon, kiwi, avocado, coconut, cantaloupe, plum, tomato, carrot, broccoli, cucumber, corn, potato, lettuce, bell pepper, onion, mushroom, cauliflower, peas, pumpkin, celery, green beans, zucchini, bread, bagel, pancake, waffle, rice, pasta, cereal, oatmeal, egg, cheese, cookie, popcorn, pretzel, peanuts, pizza.
 
 ## Project layout
 

@@ -564,16 +564,16 @@
   "funFact": "Some cheeses have holes made by tiny bubbles of air."
  },
  {
-  "id": "yogurt",
-  "name": "Yogurt",
-  "callout": "This is yogurt!",
-  "emoji": "🥄",
-  "category": "dairy",
+  "id": "cookie",
+  "name": "Cookie",
+  "callout": "This is a cookie!",
+  "emoji": "🍪",
+  "category": "snack",
   "visionLabels": [
-   "yogurt"
+   "cookie"
   ],
-  "explanation": "Yogurt is made from milk with helpful tiny living things called bacteria. It is thick and creamy.",
-  "funFact": "The helpful bacteria in yogurt are good for your tummy."
+  "explanation": "Cookies are small, sweet treats baked from flour, sugar and butter. Some have chocolate chips inside.",
+  "funFact": "Chocolate chip cookies were invented by accident, when a baker hoped the chocolate would melt into the dough."
  },
  {
   "id": "popcorn",

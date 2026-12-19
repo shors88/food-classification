@@ -1009,26 +1009,26 @@
     "source": "USDA FoodData Central, FDC ID 173414: Cheese, cheddar (Includes foods for USDA's Food Distribution Program)"
   },
   {
-    "id": "yogurt",
-    "name": "Yogurt",
-    "callout": "This is yogurt!",
-    "emoji": "🥄",
-    "category": "dairy",
+    "id": "cookie",
+    "name": "Cookie",
+    "callout": "This is a cookie!",
+    "emoji": "🍪",
+    "category": "snack",
     "visionLabels": [
-      "yogurt"
+      "cookie"
     ],
-    "explanation": "Yogurt is made from milk with helpful tiny living things called bacteria. It is thick and creamy.",
-    "funFact": "The helpful bacteria in yogurt are good for your tummy.",
+    "explanation": "Cookies are small, sweet treats baked from flour, sugar and butter. Some have chocolate chips inside.",
+    "funFact": "Chocolate chip cookies were invented by accident, when a baker hoped the chocolate would melt into the dough.",
     "genericLabels": [],
-    "serving": "1 small cup (6 oz) (170 g)",
+    "serving": "1 medium cookie, about 2 inches (10 g)",
     "nutrition": {
-      "calories": 104,
-      "carbs": 7.9,
-      "protein": 5.9,
-      "fat": 5.5,
-      "fiber": 0.0
+      "calories": 49,
+      "carbs": 6.5,
+      "protein": 0.5,
+      "fat": 2.5,
+      "fiber": 0.2
     },
-    "source": "USDA FoodData Central, FDC ID 171284: Yogurt, plain, whole milk"
+    "source": "USDA FoodData Central, FDC ID 172716: Cookies, chocolate chip, commercially prepared, regular, higher fat, enriched"
   },
   {
     "id": "popcorn",

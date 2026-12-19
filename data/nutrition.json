@@ -494,17 +494,6 @@
   "serving_grams": 28,
   "serving": "1 slice (28 g)"
  },
- "yogurt": {
-  "fdc_id": 171284,
-  "description": "Yogurt, plain, whole milk",
-  "calories": 104,
-  "carbs": 7.9,
-  "protein": 5.9,
-  "fat": 5.5,
-  "fiber": 0.0,
-  "serving_grams": 170,
-  "serving": "1 small cup (6 oz) (170 g)"
- },
  "popcorn": {
   "fdc_id": 167959,
   "description": "Snacks, popcorn, air-popped",
@@ -548,5 +537,16 @@
   "fiber": 2.5,
   "serving_grams": 107,
   "serving": "1 slice (107 g)"
+ },
+ "cookie": {
+  "fdc_id": 172716,
+  "description": "Cookies, chocolate chip, commercially prepared, regular, higher fat, enriched",
+  "calories": 49,
+  "carbs": 6.5,
+  "protein": 0.5,
+  "fat": 2.5,
+  "fiber": 0.2,
+  "serving_grams": 10,
+  "serving": "1 medium cookie, about 2 inches (10 g)"
  }
 }

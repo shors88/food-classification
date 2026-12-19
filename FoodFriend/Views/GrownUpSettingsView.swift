@@ -32,7 +32,8 @@ struct GrownUpSettingsView: View {
                     Text("Explanations and fun facts were written for Food Friend.")
                 }
             }
-            .navigationTitle("Grown-up settings")
+            .navigationTitle("Settings")
+            .navigationBarTitleDisplayMode(.inline)
             .tint(Theme.teal)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {

@@ -73,6 +73,8 @@ VoiceOver reads each item on screen. Pictures and emoji would be read as gibberi
 ## Step 6: Big text and calm motion
 
 - Fonts use **text styles** like `.largeTitle` and `.title2` rather than fixed sizes. These grow automatically when someone turns up the text size in Settings → Accessibility → Display & Text Size → Larger Text.
+- At the very largest text sizes, screens would run off the bottom. So every screen can **scroll** when needed (`FitOrScroll` in `Theme.swift`), the three nutrition tiles **stack** on top of each other instead of sitting side by side, and the decorative emoji on the start screen hide so they don't collide with the words.
+- When a long result scrolls, a frosted strip sits behind the clock and battery (`statusBarBackground()` in `Theme.swift`) so text never runs into them.
 - `@Environment(\.accessibilityReduceMotion)` tells the app whether Reduce Motion is on; if so, screens change without animating.
 - A gentle **haptic** (a small vibration) confirms each photo and each result, which helps people who can't hear well.
 
@@ -110,7 +112,7 @@ Parents and teachers may want to turn the voice off or hide nutrition. A setting
 
 1. Run the app on your iPhone and photograph a banana or an apple.
 2. Turn on **VoiceOver** (Settings → Accessibility → VoiceOver) and swipe right through the result screen. Does every item make sense when heard, without looking?
-3. Turn VoiceOver off. Set the text size to the largest (Settings → Accessibility → Display & Text Size → Larger Text) and check nothing is cut off.
+3. Turn VoiceOver off. Set the text size to the largest (Settings → Accessibility → Display & Text Size → Larger Text, then switch on **Larger Accessibility Sizes** and drag the slider all the way right) and check nothing is cut off. Testing Food Friend this way found six problems, from a cut-off sentence on the start screen to a label that split into "VEG-ETABLE", all fixed before release.
 4. In Xcode, open **Xcode → Open Developer Tool → Accessibility Inspector**, choose your iPhone or the Simulator, and click **Run Audit**. It lists problems such as buttons without labels or text with low contrast.
 
 ## Common problems

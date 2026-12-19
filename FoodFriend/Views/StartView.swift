@@ -4,12 +4,19 @@ import SwiftUI
 struct StartView: View {
     var onStart: () -> Void
     @State private var showSettings = ProcessInfo.processInfo.arguments.contains("-demoSettings")
+    @Environment(\.dynamicTypeSize) private var textSize
+    /// 48 points at normal text size, growing and shrinking with the phone's text-size setting.
+    @ScaledMetric(relativeTo: .largeTitle) private var titleSize: CGFloat = 48
 
     var body: some View {
         ZStack {
             Theme.skyGradient.ignoresSafeArea()
-            FloatingFoods()
+            // The background emoji would collide with very large text, so they hide then.
+            if !textSize.isAccessibilitySize {
+                FloatingFoods()
+            }
 
+            FitOrScroll {
             VStack(spacing: 24) {
                 Spacer()
 
@@ -23,7 +30,8 @@ struct StartView: View {
                     .accessibilityHidden(true)
 
                 Text("Food Friend")
-                    .font(Theme.font(.largeTitle, weight: .heavy))
+                    .font(.system(size: titleSize, weight: .heavy, design: .rounded))
+                    .multilineTextAlignment(.center)
                     .foregroundStyle(Theme.ink)
                     // Grown-ups: press and hold the name for 2 seconds to open settings.
                     .onLongPressGesture(minimumDuration: 2) { showSettings = true }
@@ -34,6 +42,7 @@ struct StartView: View {
                     .font(Theme.font(.title2, weight: .semibold))
                     .foregroundStyle(Theme.inkSoft)
                     .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
 
                 Spacer()
 
@@ -44,6 +53,7 @@ struct StartView: View {
                 .accessibilityHint("Opens the camera")
             }
             .padding(32)
+            }
         }
         .sheet(isPresented: $showSettings) { GrownUpSettingsView() }
     }

@@ -31,9 +31,9 @@ struct NutritionView: View {
             tileLayout {
                 MacroTile(emoji: "⚡️", name: "Carbs", meaning: "give energy",
                           grams: nutrition.carbs, color: Color(red: 0.78, green: 0.29, blue: 0.05))
-                MacroTile(emoji: "💪", name: "Protein", meaning: "build muscles",
+                MacroTile(emoji: "💪", name: "Protein", meaning: "builds muscles",
                           grams: nutrition.protein, color: Theme.blue)
-                MacroTile(emoji: "🫒", name: "Fat", meaning: "store energy",
+                MacroTile(emoji: "🫒", name: "Fat", meaning: "stores energy",
                           grams: nutrition.fat, color: Color(red: 0.49, green: 0.23, blue: 0.80))
             }
 
@@ -93,9 +93,10 @@ private struct MacroTile: View {
                 .font(Theme.font(.subheadline, weight: .semibold))
                 .foregroundStyle(.white)
                 .multilineTextAlignment(.center)
+                .lineLimit(2, reservesSpace: true)
                 .fixedSize(horizontal: false, vertical: true)
         }
-        .frame(maxWidth: .infinity, minHeight: 160)
+        .frame(maxWidth: .infinity, minHeight: 160, alignment: .top)
         .padding(.vertical, 10)
         .padding(.horizontal, 4)
         .background(color, in: RoundedRectangle(cornerRadius: 22, style: .continuous))

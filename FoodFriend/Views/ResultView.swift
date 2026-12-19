@@ -64,6 +64,7 @@ struct ResultView: View {
             .padding(.horizontal, 20)
             .padding(.bottom, 32)
         }
+        .statusBarBackground()
         .background(food.category.tint.ignoresSafeArea())
         .background(Color.white.ignoresSafeArea())
         .onAppear { if voiceOn { say() } }
@@ -92,6 +93,8 @@ struct ResultView: View {
             Text(food.category.label.uppercased())
                 .font(Theme.font(.subheadline, weight: .heavy))
                 .tracking(2)
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
                 .foregroundStyle(color)
                 .padding(.horizontal, 14)
                 .padding(.vertical, 6)

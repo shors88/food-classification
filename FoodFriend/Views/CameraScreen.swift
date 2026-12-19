@@ -118,6 +118,7 @@ private struct MessageView: View {
     var action: () -> Void
 
     var body: some View {
+        FitOrScroll {
         VStack(spacing: 24) {
             Text(emoji)
                 .font(.system(size: 96))
@@ -130,11 +131,12 @@ private struct MessageView: View {
                 .font(Theme.font(.title3, weight: .semibold))
                 .foregroundStyle(Theme.inkSoft)
                 .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
             Button(buttonTitle, action: action)
                 .buttonStyle(BigButtonStyle(color: Theme.orange))
         }
         .padding(32)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
         .background(Theme.skyGradient.ignoresSafeArea())
     }
 }

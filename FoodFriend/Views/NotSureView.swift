@@ -62,10 +62,11 @@ struct NotSureView: View {
                 Button(action: onTryAgain) {
                     Label("Try again", systemImage: "camera.fill")
                 }
-                .buttonStyle(BigButtonStyle(color: Theme.orange))
+                .buttonStyle(BigButtonStyle(color: Theme.teal))
             }
             .padding(24)
         }
+        .statusBarBackground()
         .background(Color(red: 1.0, green: 0.93, blue: 0.80).ignoresSafeArea())
         .onAppear {
             guard voiceOn, !UIAccessibility.isVoiceOverRunning else { return }

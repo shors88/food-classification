@@ -76,10 +76,11 @@ struct BigButtonStyle: ButtonStyle {
             .font(Theme.font(.title2, weight: .bold))
             .multilineTextAlignment(.center)
             .foregroundStyle(.white)
+            .padding(.vertical, 14)
             .frame(maxWidth: .infinity, minHeight: Theme.tapHeight)
             .padding(.horizontal, 24)
-            .background(color, in: Capsule())
-            .overlay(Capsule().strokeBorder(.white.opacity(0.35), lineWidth: 2))
+            .background(color, in: RoundedRectangle(cornerRadius: 30, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 30, style: .continuous).strokeBorder(.white.opacity(0.35), lineWidth: 2))
             .shadow(color: color.opacity(0.35), radius: configuration.isPressed ? 2 : 8, y: configuration.isPressed ? 1 : 5)
             .scaleEffect(configuration.isPressed ? 0.97 : 1)
     }
@@ -99,4 +100,29 @@ struct CardModifier: ViewModifier {
 
 extension View {
     func card(padding: CGFloat = 20) -> some View { modifier(CardModifier(padding: padding)) }
+
+    /// Puts a frosted strip behind the clock and battery, so scrolling text
+    /// never collides with them.
+    func statusBarBackground() -> some View {
+        safeAreaInset(edge: .top, spacing: 0) {
+            Color.clear
+                .frame(height: 0)
+                .background(.regularMaterial, ignoresSafeAreaEdges: .top)
+        }
+    }
+}
+
+/// A screen that fills the display normally, and scrolls when the text is too big to fit.
+struct FitOrScroll<Content: View>: View {
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        GeometryReader { geo in
+            ScrollView {
+                content
+                    .frame(maxWidth: .infinity, minHeight: geo.size.height)
+            }
+            .scrollBounceBehavior(.basedOnSize)
+        }
+    }
 }

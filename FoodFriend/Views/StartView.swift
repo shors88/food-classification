@@ -25,6 +25,7 @@ struct StartView: View {
                         Spacer()
                         SettingsGear { showSettings = true }
                     }
+                    .zIndex(1) // so the hint draws on top of the mascot
                 }
 
                 Spacer()
@@ -84,6 +85,7 @@ private struct SettingsGear: View {
     @State private var pressing = false
     @State private var showHint = false
     @ScaledMetric(relativeTo: .title2) private var size: CGFloat = 48
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         // Grows with the text size, but never bigger than 64 points.
@@ -121,7 +123,7 @@ private struct SettingsGear: View {
                         .fixedSize(horizontal: false, vertical: true)
                         .padding(.horizontal, 14)
                         .padding(.vertical, 10)
-                        .frame(width: 240)
+                        .frame(width: textSize.isAccessibilitySize ? 300 : 240)
                         .background(.white, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                         .shadow(color: .black.opacity(0.12), radius: 8, y: 4)
                         .offset(y: side + 8)

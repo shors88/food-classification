@@ -73,6 +73,8 @@ struct CameraScreen: View {
                     .font(.system(size: 40, weight: .bold))
                 Text("What is it?")
                     .font(Theme.font(.title3, weight: .heavy))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
             }
             .foregroundStyle(.white)
             .frame(width: 170, height: 170)
@@ -121,7 +123,7 @@ private struct MessageView: View {
                 .font(.system(size: 96))
                 .accessibilityHidden(true)
             Text(title)
-                .font(.system(size: 32, weight: .heavy, design: .rounded))
+                .font(Theme.font(.largeTitle, weight: .heavy))
                 .foregroundStyle(Theme.ink)
                 .multilineTextAlignment(.center)
             Text(message)

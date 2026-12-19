@@ -20,7 +20,7 @@ struct ThinkingView: View {
                     .controlSize(.large)
                     .tint(Theme.teal)
                 Text("Let me look…")
-                    .font(.system(size: 40, weight: .heavy, design: .rounded))
+                    .font(Theme.font(.largeTitle, weight: .heavy))
                     .foregroundStyle(Theme.ink)
             }
             .padding(32)

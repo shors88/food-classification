@@ -28,7 +28,7 @@ struct NotSureView: View {
                 .padding(.top, 16)
 
                 Text("Hmm, I'm not sure!")
-                    .font(.system(size: 38, weight: .heavy, design: .rounded))
+                    .font(Theme.font(.largeTitle, weight: .heavy))
                     .foregroundStyle(Theme.ink)
                     .multilineTextAlignment(.center)
                     .accessibilityAddTraits(.isHeader)

@@ -3,7 +3,7 @@ import SwiftUI
 /// The first screen: a friendly mascot, a greeting and one big button.
 struct StartView: View {
     var onStart: () -> Void
-    @State private var showSettings = false
+    @State private var showSettings = ProcessInfo.processInfo.arguments.contains("-demoSettings")
 
     var body: some View {
         ZStack {
@@ -23,7 +23,7 @@ struct StartView: View {
                     .accessibilityHidden(true)
 
                 Text("Food Friend")
-                    .font(.system(size: 48, weight: .heavy, design: .rounded))
+                    .font(Theme.font(.largeTitle, weight: .heavy))
                     .foregroundStyle(Theme.ink)
                     // Grown-ups: press and hold the name for 2 seconds to open settings.
                     .onLongPressGesture(minimumDuration: 2) { showSettings = true }

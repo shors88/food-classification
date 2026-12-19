@@ -11,7 +11,7 @@ struct RootView: View {
         case notSure(guesses: [Food], UIImage)
     }
 
-    @State private var screen: Screen = .start
+    @State private var screen: Screen = RootView.initialScreen()
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private let library = FoodLibrary.loadBundled()
@@ -46,6 +46,36 @@ struct RootView: View {
         }
         // No animation when the person has asked iOS to reduce motion.
         .animation(reduceMotion ? nil : .easeInOut(duration: 0.25), value: screen)
+    }
+
+    /// For checking screens in the Simulator, which has no camera. Debug builds only.
+    /// Launch with:  -demo result <food id>   |   -demo notSure   |   -demoSettings
+    private static func initialScreen() -> Screen {
+        #if DEBUG
+        let args = ProcessInfo.processInfo.arguments
+        if let i = args.firstIndex(of: "-demo"), i + 1 < args.count {
+            let library = FoodLibrary.loadBundled()
+            switch args[i + 1] {
+            case "result":
+                let id = i + 2 < args.count ? args[i + 2] : "tomato"
+                if let food = library.food(id: id) {
+                    return .result(food, PretendPhoto.make(emoji: food.emoji))
+                }
+            case "notSure":
+                let guesses = ["peach", "apple"].compactMap(library.food(id:))
+                return .notSure(guesses: guesses, PretendPhoto.make(emoji: "🍑"))
+            case "notSureEmpty":
+                return .notSure(guesses: [], PretendPhoto.make(emoji: "🥄"))
+            case "thinking":
+                return .thinking(PretendPhoto.make())
+            case "camera":
+                return .camera
+            default:
+                break
+            }
+        }
+        #endif
+        return .start
     }
 
     private func recognize(_ image: UIImage) async {

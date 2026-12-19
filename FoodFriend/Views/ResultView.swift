@@ -98,7 +98,7 @@ struct ResultView: View {
                 .background(.white, in: Capsule())
 
             Text(food.callout)
-                .font(.system(size: 38, weight: .heavy, design: .rounded))
+                .font(Theme.font(.largeTitle, weight: .heavy))
                 .foregroundStyle(.white)
                 .multilineTextAlignment(.center)
                 .accessibilityAddTraits(.isHeader)

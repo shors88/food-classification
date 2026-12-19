@@ -5,6 +5,7 @@ struct NutritionView: View {
     var nutrition: Nutrition
     var serving: String
     @State private var showDetails = false
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         VStack(spacing: 16) {
@@ -12,7 +13,7 @@ struct NutritionView: View {
                 Text("🔥").font(.system(size: 40)).accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 0) {
                     Text("\(nutrition.calories)")
-                        .font(.system(size: 44, weight: .heavy, design: .rounded))
+                        .font(Theme.font(.largeTitle, weight: .heavy))
                         .foregroundStyle(Theme.ink)
                     Text("calories")
                         .font(Theme.font(.title3, weight: .bold))
@@ -23,7 +24,11 @@ struct NutritionView: View {
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("\(nutrition.calories) calories")
 
-            HStack(spacing: 10) {
+            // Side by side normally; stacked when the person uses very large text.
+            let tileLayout = textSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(spacing: 10))
+                : AnyLayout(HStackLayout(spacing: 10))
+            tileLayout {
                 MacroTile(emoji: "⚡️", name: "Carbs", meaning: "give energy",
                           grams: nutrition.carbs, color: Color(red: 0.78, green: 0.29, blue: 0.05))
                 MacroTile(emoji: "💪", name: "Protein", meaning: "build muscles",
@@ -52,9 +57,9 @@ struct NutritionView: View {
         .card()
     }
 
-    /// Short version for the small tiles: "<1 g" instead of "less than 1 g".
+    /// Short version for the tiles: one decimal under 1 g ("0.3 g"), whole grams otherwise ("12 g").
     static func shortGrams(_ value: Double) -> String {
-        value < 1 && value > 0 ? "<1 g" : "\(Int(value.rounded())) g"
+        value < 1 && value > 0 ? String(format: "%.1f g", value) : "\(Int(value.rounded())) g"
     }
 
     static func grams(_ value: Double) -> String {
@@ -79,8 +84,8 @@ private struct MacroTile: View {
             Text(NutritionView.shortGrams(grams))
                 .font(Theme.font(.title2, weight: .heavy))
                 .foregroundStyle(.white)
-                .minimumScaleFactor(0.7)
                 .lineLimit(1)
+                .fixedSize()
             Text(name)
                 .font(Theme.font(.headline, weight: .bold))
                 .foregroundStyle(.white)
@@ -88,12 +93,13 @@ private struct MacroTile: View {
                 .font(Theme.font(.subheadline, weight: .semibold))
                 .foregroundStyle(.white)
                 .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, minHeight: 160)
         .padding(.vertical, 10)
         .padding(.horizontal, 4)
         .background(color, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(name): \(NutritionView.grams(grams)). \(name) \(meaning).")
+        .accessibilityLabel("\(name): \(NutritionView.shortGrams(grams)). \(name) \(meaning).")
     }
 }

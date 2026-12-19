@@ -8,6 +8,7 @@ struct GrownUpSettingsView: View {
     @AppStorage(Speaker.slowVoiceKey) private var slowVoice = false
     @AppStorage("showNutrition") private var showNutrition = true
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var textSize
 
     private let foodCount = FoodLibrary.loadBundled().foods.count
 
@@ -17,12 +18,14 @@ struct GrownUpSettingsView: View {
                 Section {
                     Toggle("Read results out loud", isOn: $voiceOn)
                     if voiceOn {
-                        Picker("Voice speed", selection: $slowVoice) {
-                            Text("Normal").tag(false)
-                            Text("Slow").tag(true)
+                        if textSize.isAccessibilitySize {
+                            // Segmented buttons don't grow with very large text, so use a menu then.
+                            Picker("Voice speed", selection: $slowVoice) { speedChoices }
+                        } else {
+                            Picker("Voice speed", selection: $slowVoice) { speedChoices }
+                                .pickerStyle(.segmented)
+                                .accessibilityLabel("Voice speed")
                         }
-                        .pickerStyle(.segmented)
-                        .accessibilityLabel("Voice speed")
                         Button {
                             Speaker.shared.speak("Hi! I'm Food Friend. This is how I sound.")
                         } label: {
@@ -32,7 +35,9 @@ struct GrownUpSettingsView: View {
                 } header: {
                     Text("Voice")
                 } footer: {
-                    Text("Slow gives children more time to follow along. When VoiceOver is on, results are announced through VoiceOver instead, at the VoiceOver speed.")
+                    Text(voiceOn
+                         ? "Slow gives children more time to follow along. When VoiceOver is on, results are announced through VoiceOver instead, at the VoiceOver speed."
+                         : "When VoiceOver is on, results are still announced through VoiceOver.")
                 }
 
                 Section {
@@ -61,6 +66,11 @@ struct GrownUpSettingsView: View {
                 }
             }
         }
+    }
+
+    @ViewBuilder private var speedChoices: some View {
+        Text("Normal").tag(false)
+        Text("Slow").tag(true)
     }
 }
 

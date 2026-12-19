@@ -112,7 +112,8 @@ Parents and teachers may want to turn the voice off, slow it down, or hide nutri
 - There is a small **gear button** in the top corner of the start screen. A quick tap only shows a hint, "Grown-ups: hold for 2 seconds". **Pressing and holding it for 2 seconds** opens Settings, while a teal ring fills up around the gear so the grown-up can see it working. Children usually tap and move on, so they rarely get in.
 - Pressing and holding the words "Food Friend" for 2 seconds also works.
 - **VoiceOver** users can't easily press and hold, so for them the gear is a normal button ("Grown-up settings") that opens with a double-tap. A child using VoiceOver could open it too; that's an accepted trade-off, because a locked-out grown-up is worse.
-- The gear grows with the phone's text size (`@ScaledMetric`) and sits in the scrolling content, so at the largest sizes it never covers the title.
+- The gear grows with the phone's text size (`@ScaledMetric`), up to a limit of 64 points so it never takes over the screen. Normally it floats in the top corner as an *overlay*, so adding it didn't push the rest of the screen down. At the largest text sizes it moves into the scrolling content instead, so it can never cover the title. The hint also floats just below the gear, so nothing jumps when it appears.
+- Checking in the Simulator found that the first version of the gear sat on top of a background carrot, and its hint broke "sec-onds" in half at the largest text size. Both were fixed by moving the carrot and giving the hint a fixed width below the gear.
 
 Inside Settings:
 

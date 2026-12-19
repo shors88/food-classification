@@ -18,9 +18,13 @@ struct StartView: View {
 
             FitOrScroll {
             VStack(spacing: 24) {
-                HStack {
-                    Spacer()
-                    SettingsGear { showSettings = true }
+                // At very large text sizes the gear scrolls with the content,
+                // so it can never cover the title.
+                if textSize.isAccessibilitySize {
+                    HStack {
+                        Spacer()
+                        SettingsGear { showSettings = true }
+                    }
                 }
 
                 Spacer()
@@ -60,6 +64,14 @@ struct StartView: View {
             .padding(32)
             }
         }
+        // At normal text sizes the gear floats in the top corner without moving anything else.
+        .overlay(alignment: .topTrailing) {
+            if !textSize.isAccessibilitySize {
+                SettingsGear { showSettings = true }
+                    .padding(.trailing, 20)
+                    .padding(.top, 8)
+            }
+        }
         .sheet(isPresented: $showSettings) { GrownUpSettingsView() }
     }
 }
@@ -74,43 +86,53 @@ private struct SettingsGear: View {
     @ScaledMetric(relativeTo: .title2) private var size: CGFloat = 48
 
     var body: some View {
-        HStack(spacing: 8) {
-            if showHint {
-                Text("Grown-ups: hold for 2 seconds")
-                    .font(Theme.font(.subheadline, weight: .bold))
-                    .foregroundStyle(Theme.ink)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 8)
-                    .background(.white, in: Capsule())
-                    .fixedSize(horizontal: false, vertical: true)
-                    .transition(.opacity)
+        // Grows with the text size, but never bigger than 64 points.
+        let side = min(size, 64)
+        Image(systemName: "gearshape.fill")
+            .font(.system(size: side * 0.5, weight: .bold))
+            .foregroundStyle(Theme.inkSoft)
+            .frame(width: side, height: side)
+            .background(.white, in: Circle())
+            .overlay(
+                // Fills up over 2 seconds while a grown-up holds the button.
+                Circle()
+                    .trim(from: 0, to: pressing ? 1 : 0)
+                    .stroke(Theme.teal, style: StrokeStyle(lineWidth: 4, lineCap: .round))
+                    .rotationEffect(.degrees(-90))
+                    .animation(pressing ? .linear(duration: 2) : .easeOut(duration: 0.2), value: pressing)
+            )
+            .contentShape(Circle())
+            .onLongPressGesture(minimumDuration: 2) {
+                pressing = false
+                showHint = false
+                open()
+            } onPressingChanged: { isPressing in
+                pressing = isPressing
             }
-            Image(systemName: "gearshape.fill")
-                .font(.system(size: size * 0.5, weight: .bold))
-                .foregroundStyle(Theme.inkSoft)
-                .frame(width: size, height: size)
-                .background(.white.opacity(0.85), in: Circle())
-                .overlay(
-                    // Fills up over 2 seconds while a grown-up holds the button.
-                    Circle()
-                        .trim(from: 0, to: pressing ? 1 : 0)
-                        .stroke(Theme.teal, style: StrokeStyle(lineWidth: 4, lineCap: .round))
-                        .rotationEffect(.degrees(-90))
-                        .animation(pressing ? .linear(duration: 2) : .easeOut(duration: 0.2), value: pressing)
-                )
-                .contentShape(Circle())
-                .onLongPressGesture(minimumDuration: 2) {
-                    pressing = false
-                    open()
-                } onPressingChanged: { isPressing in
-                    pressing = isPressing
+            .simultaneousGesture(TapGesture().onEnded { flashHint() })
+            // The hint appears just below the gear, on top of the screen,
+            // so nothing else moves when it shows.
+            .overlay(alignment: .topTrailing) {
+                if showHint {
+                    Text("Grown-ups: hold for 2 seconds")
+                        .font(Theme.font(.subheadline, weight: .bold))
+                        .foregroundStyle(Theme.ink)
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 10)
+                        .frame(width: 240)
+                        .background(.white, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        .shadow(color: .black.opacity(0.12), radius: 8, y: 4)
+                        .offset(y: side + 8)
+                        .transition(.opacity)
+                        .accessibilityHidden(true)
                 }
-                .simultaneousGesture(TapGesture().onEnded { flashHint() })
-        }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Grown-up settings")
-        .accessibilityAddTraits(.isButton)
-        .accessibilityAction { open() }
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Grown-up settings")
+            .accessibilityAddTraits(.isButton)
+            .accessibilityAction { open() }
     }
 
     private func flashHint() {
@@ -134,9 +156,9 @@ private struct FloatingFoods: View {
     }
 
     private let items = [
-        Item(emoji: "🍎", x: 0.12, y: 0.10, angle: -12), Item(emoji: "🥕", x: 0.86, y: 0.14, angle: 15),
+        Item(emoji: "🍎", x: 0.12, y: 0.10, angle: -12), Item(emoji: "🥕", x: 0.84, y: 0.26, angle: 15),
         Item(emoji: "🍌", x: 0.10, y: 0.46, angle: 10), Item(emoji: "🥦", x: 0.90, y: 0.44, angle: -8),
-        Item(emoji: "🍓", x: 0.16, y: 0.74, angle: 18), Item(emoji: "🧀", x: 0.86, y: 0.70, angle: -14)
+        Item(emoji: "🍓", x: 0.16, y: 0.74, angle: 18), Item(emoji: "🧀", x: 0.88, y: 0.76, angle: -14)
     ]
 
     var body: some View {

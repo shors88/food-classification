@@ -12,7 +12,7 @@ Xcode needs a recent version of macOS.
 2. Click **General**, then **Software Update**.
 3. If an update is offered, install it and restart.
 
-> **What just happened?** Each version of Xcode only works with recent versions of macOS. The current Xcode needs macOS Tahoe 26.6 or later. You can always check the latest requirements on [Apple's Xcode system requirements page](https://developer.apple.com/xcode/system-requirements).
+> **What just happened?** Each version of Xcode only works with recent versions of macOS. This course works with Xcode 26 or newer. If the App Store says your Mac is too old for the newest Xcode, check [Apple's Xcode system requirements page](https://developer.apple.com/xcode/system-requirements) to see which version fits your Mac.
 
 ## Step 2: Install Xcode
 

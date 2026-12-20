@@ -7,6 +7,7 @@ Built with Swift and SwiftUI. Recognition uses Apple's on-device Vision image cl
 ## Beginner course
 
 Every step of building this app, including the planning and setup and not just the code, is written up as a course for people with no computing background: **[start here](docs/README.md)**.
+
 For the big picture, see **[the high-level app development process](docs/high-level-app-development-process.md)**: the whole project in 16 numbered steps.
 
 **Project summary:** a one-page overview of the goal, the design, the accuracy results (88% correct, 4% wrong on 250 test photos; 78% correct on phone-style versions of them) and the limits is in [docs/PROJECT-SUMMARY.md](docs/PROJECT-SUMMARY.md).

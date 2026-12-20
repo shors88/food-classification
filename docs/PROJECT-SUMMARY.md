@@ -12,8 +12,8 @@ Help children, including children with special needs, learn about the foods arou
 1. **Camera.** The app takes one photo (AVFoundation). There is no live guessing, so the screen stays calm.
 2. **Recognition.** Apple's built-in Vision image classifier scores the photo against 1,303 everyday labels, **on the phone**. No photo is uploaded, no account is needed, and it works offline.
 3. **Matching.** The app maps Vision's labels to 50 foods (fruits, vegetables, breads and grains, and a few snacks). Broad labels such as "citrus fruit" or "melon" count for a little less, so "lemon" beats "orange" when both appear.
-4. **Deciding.** Vision looks at the whole photo and at a close-up of the aiming square, and each food keeps its best score. If the best food scores at least 0.4, or at least 0.1 and three times the next food, the app shows that food. Otherwise it says "I'm not sure" and offers up to three picture guesses plus "Try again". It never shows a confident wrong answer when it isn't sure.
-5. **Facts.** Explanations and fun facts were written for this project. Nutrition per serving comes from USDA FoodData Central (public domain), and every food records its USDA ID so anyone can check it.
+4. **Deciding.** Vision looks at the whole photo and at a close-up of the aiming square, and each food keeps its best score. If the best food scores at least 0.4, or at least 0.1 and three times the next food, the app shows that food. Otherwise it says "I'm not sure" and offers up to two picture guesses plus "Try again". It never shows a confident wrong answer when it isn't sure.
+5. **Facts.** Explanations and fun facts were written for this project with the help of an AI assistant (Claude). Nutrition per serving comes from USDA FoodData Central (public domain), and every food records its USDA ID so anyone can check it.
 
 ## Designed for accessibility
 
@@ -34,7 +34,7 @@ The phone-style test was added after the first iPhone trials said "not sure" too
 ## Limits
 
 - Only 50 foods, one food per photo. Mixed plates and packaged foods aren't supported.
-- Weakest foods: egg (1 of 5, mostly halved eggs), mango, mushroom and oatmeal (2 of 5 each).
+- Weakest foods in the first test (chapter 7): egg (1 of 5, mostly halved eggs), mango, mushroom and oatmeal (2 of 5 each). Egg is still the weakest after the chapter 9 fix.
 - Nutrition is for a typical serving, not the actual portion in the photo.
 - Tested by the developer and in the simulator, not yet with children or teachers.
 - It installs only on the developer's own iPhone (free Apple signing, renewed every 7 days). Wider sharing needs a paid Apple Developer account.

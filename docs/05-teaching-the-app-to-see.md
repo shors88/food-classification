@@ -76,6 +76,8 @@ The recognizer then follows one simple rule (`decide` in `FoodRecognizer.swift`)
 
 The 0.3 is called a **threshold**. A higher threshold means fewer wrong answers but more "not sure" screens; a lower one means the opposite. For young children, being wrong is worse than saying "let's try again", so the app leans careful.
 
+> **Later update:** on a real iPhone this rule said "not sure" too often, because the food fills only part of the photo. Chapter 9 shows how the app now also looks at a close-up of the aiming square, and how the threshold changed to 0.4 with a "clear winner" rule.
+
 ## Step 6: Try it
 
 1. Run the app on your iPhone.

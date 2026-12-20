@@ -11,6 +11,8 @@ You do **not** need any coding experience. Every new word is explained the first
 - An **Apple Account** (the one you use for the App Store or iCloud). It's free.
 - An **iPhone** and its charging cable are nice to have, but not required. Xcode includes a pretend iPhone (the *Simulator*) that runs on your Mac.
 
+**Short on time?** Start with [The high-level app development process](high-level-app-development-process.md): the whole project in 16 numbered steps, from installing Xcode to the demo.
+
 ## Chapters
 
 | # | Chapter | You will |
@@ -24,6 +26,7 @@ You do **not** need any coding experience. Every new word is explained the first
 | 6 | [Adding food facts](06-adding-food-facts.md) | Add explanations and USDA nutrition, and add your own food |
 | 7 | [Testing your app](07-testing-your-app.md) | Measure accuracy on 250 photos and act on the results |
 | 8 | [Keeping the app on your iPhone, and how app stores work](08-keeping-the-app-on-your-iphone.md) | Learn about signing, TestFlight and the App Store |
+| 9 | [Making recognition work in real life](09-making-recognition-work-in-real-life.md) | Find why the phone says "not sure", simulate phone photos, and fix it |
 
 ## Presenting your project
 

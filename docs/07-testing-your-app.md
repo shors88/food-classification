@@ -36,7 +36,7 @@ You can also try a different threshold by adding it at the end, for example `swi
 
 ## Step 3: Read the results
 
-Here are Food Friend's final results on the 250 photos with the app's threshold of 0.3:
+Here are Food Friend's results on the 250 photos with the app's threshold of 0.3 (chapter 9 later improved these to 88% correct, and tested phone-style photos too):
 
 | Result | Photos | Share |
 | --- | --- | --- |

@@ -11,6 +11,8 @@ You do **not** need any coding experience. Every new word is explained the first
 - An **Apple Account** (the one you use for the App Store or iCloud). It's free.
 - An **iPhone** and its charging cable are nice to have, but not required. Xcode includes a pretend iPhone (the *Simulator*) that runs on your Mac.
 
+**Short on time?** Start with [The high-level app development process](high-level-app-development-process.md): the whole project in 16 numbered steps, from installing Xcode to the demo.
+
 ## Chapters
 
 | # | Chapter | You will |

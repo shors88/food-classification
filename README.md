@@ -48,4 +48,6 @@ Press and hold the gear button in the top corner of the start screen for 2 secon
 
 - Nutrition: [USDA FoodData Central](https://fdc.nal.usda.gov/), SR Legacy dataset (public domain, CC0). Each food lists its FDC ID.
 - Image recognition: Apple Vision framework, built into iOS.
-- Explanations and fun facts: written for this project.
+- Explanations and fun facts: written for this project with the help of an AI assistant (Claude).
+- Test photos: 250 openly licensed photos (Creative Commons or public domain) from Wikimedia Commons and Flickr, used only for testing. They are not stored in this repository; a credits file listing each photo's source, author and license is kept with them ([chapter 7](docs/07-testing-your-app.md)).
+- Code: written with Claude, an AI coding assistant, following my plan, decisions and testing. The process is described in [the high-level app development process](docs/high-level-app-development-process.md).

@@ -12,7 +12,7 @@ Help children, including children with special needs, learn about the foods arou
 1. **Camera.** The app takes one photo (AVFoundation). There is no live guessing, so the screen stays calm.
 2. **Recognition.** Apple's built-in Vision image classifier scores the photo against 1,303 everyday labels, **on the phone**. No photo is uploaded, no account is needed, and it works offline.
 3. **Matching.** The app maps Vision's labels to 50 foods (fruits, vegetables, breads and grains, and a few snacks). Broad labels such as "citrus fruit" or "melon" count for a little less, so "lemon" beats "orange" when both appear.
-4. **Deciding.** If the best match scores at least 0.3, the app shows that food. Otherwise it says "I'm not sure" and offers up to three picture guesses plus "Try again". It never shows a confident wrong answer when it isn't sure.
+4. **Deciding.** Vision looks at the whole photo and at a close-up of the aiming square, and each food keeps its best score. If the best food scores at least 0.4, or at least 0.1 and three times the next food, the app shows that food. Otherwise it says "I'm not sure" and offers up to three picture guesses plus "Try again". It never shows a confident wrong answer when it isn't sure.
 5. **Facts.** Explanations and fun facts were written for this project. Nutrition per serving comes from USDA FoodData Central (public domain), and every food records its USDA ID so anyone can check it.
 
 ## Designed for accessibility
@@ -21,15 +21,15 @@ Large buttons (at least 76 pt), one choice per screen, rounded high-contrast tex
 
 ## Results
 
-Tested on **250 photos** (5 per food, collected from openly licensed sources online):
+Tested on **250 photos** (5 per food, collected from openly licensed sources online), both as they are and made to look like iPhone shots (the food shrunk into the aiming square on a table-coloured background):
 
-| Outcome | Photos | Share |
+| Outcome | Original photos | Phone-style photos |
 | --- | --- | --- |
-| Correct food | 211 | **84%** |
-| "Not sure" (asks to try again) | 32 | 13% |
-| Wrong food | 7 | **3%** |
+| Correct food | 219 (**88%**) | 195 (**78%**) |
+| "Not sure" (asks to try again) | 20 (8%) | 45 (18%) |
+| Wrong food | 11 (**4%**) | 10 (**4%**) |
 
-In 23 of the 32 "not sure" cases, the right food was one of the picture guesses. Two data-driven changes raised accuracy: lowering the weight of broad labels (49 to 56 correct on a 60-photo subset) and replacing yogurt, which Vision recognized in 0 of 5 photos, with cookie (5 of 5). The 0.3 threshold was chosen over 0.2 because, for young children, "let's try again" is better than a wrong answer.
+The phone-style test was added after the first iPhone trials said "not sure" too often: with the earlier rule it scored only 29% correct and 68% "not sure". Looking at a close-up of the aiming square fixed most of that (chapter 9). Earlier data-driven changes also helped: lowering the weight of broad labels (49 to 56 correct on a 60-photo subset) and replacing yogurt, which Vision recognized in 0 of 5 photos, with cookie (5 of 5). The thresholds lean careful because, for young children, "let's try again" is better than a wrong answer.
 
 ## Limits
 

@@ -53,6 +53,39 @@ Why raise the main threshold from 0.3 to 0.4? Looking twice gives every food two
 
 The code is `FoodRecognizer.swift` in the `Recognition` folder. The aiming-square position (`aimCenterY` and `aimSide`) matches the camera screen's layout, so if you move or resize the aiming square in `CameraScreen.swift`, update those numbers too.
 
+## What changed, at a glance
+
+| Setting | Before | After |
+| --- | --- | --- |
+| Where Vision looks | The whole photo, once | The whole photo **and** a close-up of the aiming square |
+| How the two looks are combined | (only one look) | Each food keeps its **best** score from either look |
+| Score needed to name a food | 0.3 | **0.4**, or **0.1 if it is 3 times the next food** ("clear winner") |
+| Penalty for broad labels like "melon" | 0.1 | 0.1 (unchanged) |
+| Score needed to be offered as a guess | 0.05 | 0.05 (unchanged) |
+| Photo size Vision sees | Full size | Turned upright and shrunk to 1,024 pixels first, so the close-up lands where the child aimed |
+
+## How it was tuned, step by step
+
+Every idea was scored on the same 250 photos, both original and phone-style, using the saved scores file. The rule we followed: **more right answers is good, but not if wrong answers go up much**, because a wrong answer confuses a child more than "let's try again". (These numbers come from the scores file, so the "before" row differs by a few photos from `evaluate.swift`, which reads the photos at full size.)
+
+| What we tried | Original: right / wrong / not sure | Phone-style: right / wrong / not sure | Verdict |
+| --- | --- | --- | --- |
+| Before (whole photo, 0.3) | 208 / 6 / 36 | 72 / 8 / 170 | Too many "not sure" on phone photos |
+| Just lower the threshold to 0.2 | 216 / 10 / 24 | 83 / 11 / 156 | Barely helps phone photos |
+| Lower it all the way to 0.1 | 223 / 13 / 14 | 103 / 24 / 123 | Wrong answers triple. Rejected |
+| Add the "clear winner" rule only | 213 / 8 / 29 | 94 / 10 / 146 | Small help. The real problem is elsewhere |
+| Look only at the aiming square | 191 / 14 / 45 | 195 / 9 / 46 | Great for phone photos, worse for close-ups |
+| Whole photo + aiming square, threshold 0.3 | 216 / 10 / 24 | 188 / 14 / 48 | Big jump, but more wrong answers |
+| Same, threshold 0.4, no clear-winner rule | 210 / 9 / 31 | 177 / 8 / 65 | Safe, but too careful |
+| Whole photo + square + a medium crop | 217 / 12 / 21 | 194 / 16 / 40 | A third look adds wrong answers |
+| Average the two looks instead of best | 208 / 6 / 36 | 180 / 7 / 63 | Careful but says "not sure" more |
+| Broad-label penalty 0.05 or 0.15 | about the same | about the same | No effect; kept 0.1 |
+| **Chosen: whole + square, best score, 0.4 or clear winner** | **219 / 11 / 20** | **195 / 10 / 45** | Best balance |
+
+**What we learned:** the biggest win didn't come from fiddling with thresholds. Lowering the threshold alone barely helped phone photos and caused many more wrong answers. It came from fixing *what the model looks at*. Thresholds were then fine-tuned to keep wrong answers low.
+
+**The orange-or-egg guesses:** when the food is small in the photo, Vision only sees "a round thing on a table", so it offers any round food. With the close-up, it sees the peel or the shell and can tell them apart. Egg is still the weakest food (5 of 15 test photos right), because Vision barely knows cooked eggs; a custom model trained on our own photos would be the next fix.
+
 ## Step 5: Measure again
 
 Both tests, before and after, on the same 250 photos:

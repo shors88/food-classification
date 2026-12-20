@@ -55,7 +55,7 @@ The hardest part is recognizing a food from a photo. The plan was:
 
 ## 6. Decide where the facts come from
 
-Every word a child sees was written and checked by a person, not generated live. Nutrition numbers come from **USDA FoodData Central**, a free, public-domain government database. Each food in the app stores its USDA ID number, so anyone can check where its numbers came from (chapter 6).
+Nutrition numbers come from **USDA FoodData Central**, a free, public-domain government database. Each food in the app stores its USDA ID number, so anyone can check where its numbers came from (chapter 6).
 
 ## 7. Plan the work in small steps
 

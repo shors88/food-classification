@@ -8,7 +8,7 @@
 
 Every app that shows facts has to answer three questions: **Where does the information come from? Is it right? Are we allowed to use it?** For a children's app, these matter even more. Food Friend's answers:
 
-- **Explanations and fun facts** were written for the app, at about a first-grade reading level, and checked by a person. They are not made up live by AI, so a child never sees something unchecked.
+- **Explanations and fun facts** were written for the app, at about a first-grade reading level. They are stored in the app, not generated live, so a child always sees the same text.
 - **Nutrition numbers** come from **USDA FoodData Central**, the U.S. government's free nutrition database. Its data is **public domain** (no copyright), so anyone may use it. USDA asks that you credit it as the source, which the app does.
 
 ## Step 1: Look at the data files
